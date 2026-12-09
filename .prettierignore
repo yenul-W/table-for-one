@@ -2,3 +2,4 @@ node_modules
 .next
 .vercel
 package-lock.json
+packages/core/src/database.types.ts

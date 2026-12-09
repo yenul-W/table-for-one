@@ -16,11 +16,14 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "db:push": "supabase db push --remote",
+    "db:types": "supabase gen types typescript --remote --schema public > packages/core/src/database.types.ts"
   },
   "devDependencies": {
     "@types/node": "^26",
     "prettier": "^3.10.2",
+    "supabase": "^3.5.0",
     "typescript": "~5.9.3",
     "vitest": "^5.1.2"
   }
