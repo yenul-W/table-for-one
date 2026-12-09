@@ -18,7 +18,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "db:push": "supabase db push --remote",
-    "db:types": "supabase gen types typescript --remote --schema public > packages/core/src/database.types.ts"
+    "db:types": "supabase gen types typescript --remote --schema public > packages/core/src/database.types.ts",
+    "ingest:osm": "tsx packages/ingest/src/osm-venues.ts"
   },
   "devDependencies": {
     "@types/node": "^26",
