@@ -9,10 +9,14 @@ spots where nobody blinks at a table for one. Web first; iPhone/Android apps com
   the data/API layer separate from the UI and prefer TypeScript throughout (shareable with
   React Native/Expo).
 - **Scope:** all of Sydney from day one.
+- **Cost:** v1 runs free — Vercel Hobby, Supabase Free (Postgres + PostGIS), OpenStreetMap.
 - **Data sources:**
-  1. Google Maps / Places API — the base list of venues (name, location, hours, photos, rating).
-  2. Reddit, Facebook and other social media — mined for "solo-friendly" signals (counter
-     seating, "went on my own", no-minimum, etc.) to enrich each venue.
+  1. OpenStreetMap — the v1 base list of venues ([ADR 0001](docs/adr/0001-osm-first-venue-source.md)).
+     Google Places comes later for photos, ratings and hours.
+  2. Reddit (r/sydney, r/SydneyEats) and user-submitted tips — mined for "solo-friendly" signals
+     (counter seating, "went on my own", no-minimum, etc.) to enrich each venue. Keyword rules
+     first, LLM later ([ADR 0002](docs/adr/0002-keyword-classifier-first.md)). Facebook and
+     other social media later, within their terms.
 
 ## Data source constraints (to design around)
 
@@ -32,8 +36,9 @@ on that.
 
 ## Next steps
 
-1. Install Node (e.g. via `brew install node`) and scaffold the web app (proposed: Next.js +
-   TypeScript).
-2. Get a Google Maps Platform API key; prototype a Places search across Sydney suburbs.
-3. Define the "solo-friendly" signal set and the venue data model.
-4. Prototype the Reddit ingestion + classifier.
+1. Install Node 24 LTS (the nodejs.org .pkg; no Homebrew here). Create free Supabase and Vercel
+   accounts, a Reddit "script" app and a Cloudflare Turnstile site key.
+2. Scaffold npm workspaces: `apps/web` (Next.js + TypeScript), `packages/core` (types,
+   classifier, scoring, queries), `packages/ingest` (OSM and Reddit scripts).
+3. Supabase schema (venues, signals, tips, scores), then OSM ingestion across Sydney.
+4. Browse UI (map + list + venue page), Reddit signals, tips, then weekly scheduled ingestion.
