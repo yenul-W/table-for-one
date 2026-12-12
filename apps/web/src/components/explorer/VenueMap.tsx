@@ -6,12 +6,15 @@ import {
   getVersion,
   Map as MlMap,
   NavigationControl,
+  Popup,
   setWorkerUrl,
   type GeoJSONSource,
   type MapLayerMouseEvent,
 } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { VenuePopup } from "./VenuePopup";
 
 // Copied into public/ by scripts/copy-maplibre-worker.mjs; the bundle can't find it otherwise.
 setWorkerUrl(`/vendor/maplibre-gl-worker.mjs?v=${getVersion()}`);
@@ -30,17 +33,28 @@ interface Props {
   initialZoom: number;
   venues: VenueSummary[];
   selectedId: string | null;
+  openVenue: VenueSummary | null;
   userLocation: LngLat | null;
   target: MapTarget | null;
   onSelect: (id: string) => void;
+  onClose: () => void;
   onViewChange: (view: MapView) => void;
 }
 
 const STYLE = "https://tiles.openfreemap.org/styles/positron";
+// The phone bottom sheet's share of the map (h-[42dvh] in Explorer), so a tapped dot
+// can be eased out from under it.
+const SHEET_SHARE = 0.42;
+const LG = "(min-width: 64rem)";
 
 export default function VenueMap(props: Props) {
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<MlMap | null>(null);
+  const popup = useRef<Popup | null>(null);
+  // MapLibre owns this element's position; React renders the card into it.
+  const [popupEl] = useState(() =>
+    typeof document === "undefined" ? null : document.createElement("div"),
+  );
   // Latest props for MapLibre callbacks, which are bound once.
   const latest = useRef(props);
   useEffect(() => {
@@ -77,6 +91,11 @@ export default function VenueMap(props: Props) {
       const id = e.features?.[0]?.properties?.id;
       if (typeof id === "string") latest.current.onSelect(id);
     });
+    // A tap on empty map closes the card.
+    m.on("click", (e) => {
+      if (!m.queryRenderedFeatures(e.point, { layers: ["venue-dots"] }).length)
+        latest.current.onClose();
+    });
     m.on(
       "mouseenter",
       "venue-dots",
@@ -96,6 +115,35 @@ export default function VenueMap(props: Props) {
     const m = map.current;
     if (m?.isStyleLoaded()) syncData(m, props);
   }, [props.venues, props.selectedId, props.userLocation]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const open = props.openVenue;
+  useEffect(() => {
+    const m = map.current;
+    if (!m || !popupEl) return;
+    if (!open) {
+      popup.current?.remove();
+      return;
+    }
+    popup.current ??= new Popup({
+      anchor: "bottom",
+      offset: 14,
+      closeButton: false,
+      closeOnClick: false,
+      maxWidth: "18rem",
+      focusAfterOpen: false,
+    }).setDOMContent(popupEl);
+    popup.current.setLngLat([open.lng, open.lat]).addTo(m);
+    easeIntoView(m, open, popup.current.getElement().offsetHeight);
+  }, [open?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") latest.current.onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   useEffect(() => {
     const m = map.current;
@@ -123,8 +171,27 @@ export default function VenueMap(props: Props) {
         className="h-full w-full"
         aria-label="Map of venues"
       />
+      {open &&
+        popupEl &&
+        createPortal(
+          <VenuePopup venue={open} onClose={props.onClose} />,
+          popupEl,
+        )}
     </div>
   );
+}
+
+// Moves the map just enough that a tapped dot and its card (cardHeight tall, above
+// the dot) sit clear of the top edge and, on phones, of the bottom sheet.
+function easeIntoView(m: MlMap, v: VenueSummary, cardHeight: number) {
+  const room = cardHeight + 16;
+  const { height } = m.getContainer().getBoundingClientRect();
+  const bottomEdge = matchMedia(LG).matches
+    ? height - 24
+    : height * (1 - SHEET_SHARE) - 16;
+  const y = m.project([v.lng, v.lat]).y;
+  const shift = y < room ? y - room : y > bottomEdge ? y - bottomEdge : 0;
+  if (shift) m.panBy([0, shift], { duration: 500 });
 }
 
 // The base map style draws some place names in capitals ("CHINATOWN"); show them
