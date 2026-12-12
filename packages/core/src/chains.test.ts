@@ -8,9 +8,9 @@ const PUBLIC = fileURLToPath(
 );
 
 describe("CHAINS", () => {
-  it("covers Sydney's top 20 chains, once each", () => {
-    expect(CHAINS).toHaveLength(20);
-    expect(new Set(CHAINS.map((c) => c.wikidata)).size).toBe(20);
+  it("covers Sydney's top 41 chains, once each", () => {
+    expect(CHAINS).toHaveLength(41);
+    expect(new Set(CHAINS.map((c) => c.wikidata)).size).toBe(41);
     for (const c of CHAINS) expect(c.wikidata).toMatch(/^Q\d+$/);
   });
 
@@ -32,6 +32,11 @@ describe("CHAINS", () => {
       );
       expect(logo.license).toBe("Public domain");
     }
+  });
+
+  it("includes the bakery chains", () => {
+    expect(chainFor("Q4849261")?.name).toBe("Bakers Delight");
+    expect(chainFor("Q4849261")?.icon).toBe("bread");
   });
 
   it("uses the line you asked for on McDonald's", () => {

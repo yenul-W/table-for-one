@@ -117,4 +117,44 @@ const ICONS: Record<ChainIcon, React.ReactNode> = {
       <path d="M8.2 12.5h7.6" />
     </>
   ),
+  bread: (
+    // Loaf from the side, with scored top.
+    <>
+      <path d="M4 12.5a8 5.5 0 0 1 16 0v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z" />
+      <path d="m8.5 9.8 1.4 2.4M12 9l1.4 2.4M15.5 9.8l1.2 2" />
+    </>
+  ),
+  cake: (
+    // A slice with a cherry on top.
+    <>
+      <path d="M4 12 20 7.5V12Z" />
+      <path d="M4 12v7.5h16V12" />
+      <path d="M4 15.5h16" />
+      <circle cx="17" cy="5" r="1.25" />
+    </>
+  ),
+  bowl: (
+    <>
+      <path d="M3.5 11h17a8.5 8.5 0 0 1-17 0Z" />
+      <path d="M9 20h6" />
+      <path d="m14 3.5-2 6M18.5 4.5 14.8 10" />
+    </>
+  ),
+  pie: (
+    // Domed crust in a tin, with steam vents.
+    <>
+      <path d="M3.5 14c0-3.1 3.8-5.5 8.5-5.5s8.5 2.4 8.5 5.5" />
+      <path d="M3 14h18l-2 5.5H5Z" />
+      <path d="m10 11.3.9 1.6M13.6 11l.5 1.8" />
+    </>
+  ),
+  taco: (
+    // Shell with a ruffle of lettuce and a few bits of tomato peeking out.
+    <>
+      <path d="M3 18.5a9 9 0 0 1 18 0Z" />
+      <path d="M7 18.5a5 5 0 0 1 10 0" />
+      <path d="M4.6 13.6c.7-1.2 1.9-1.4 2.7-.5.4-1.3 1.7-1.8 2.8-1.1.6-1.2 2.2-1.4 3-.4.9-.9 2.4-.7 3 .4 1-.6 2.3-.2 2.7 1" />
+      <path d="M9.5 15.5h.01M12.5 15h.01M15 15.8h.01" />
+    </>
+  ),
 };

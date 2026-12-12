@@ -28,7 +28,10 @@ const BATCH_SIZE = 500;
 const QUERY = `
 [out:json][timeout:600];
 area(${SYDNEY_AREA_ID})->.sydney;
-nwr["amenity"~"^(${AMENITIES.join("|")})$"]["name"](area.sydney)->.venues;
+(
+  nwr["amenity"~"^(${AMENITIES.join("|")})$"]["name"](area.sydney);
+  nwr["shop"="bakery"]["name"](area.sydney);
+)->.venues;
 .venues out center tags;
 rel(area.sydney)["boundary"="administrative"]["admin_level"="9"];
 map_to_area->.suburbs;
