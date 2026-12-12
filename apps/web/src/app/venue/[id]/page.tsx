@@ -1,5 +1,6 @@
 import {
   amenityLabel,
+  formatOpeningHours,
   tagLabel,
   type SoloTag,
   type VenueDetail,
@@ -59,6 +60,7 @@ async function Venue({
     number,
   ][];
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${venue.lat},${venue.lng}`;
+  const hours = formatOpeningHours(venue.opening_hours ?? "");
 
   return (
     <article className="mt-8">
@@ -122,8 +124,16 @@ async function Venue({
       <Section title="Details">
         <dl className="grid grid-cols-[6.5rem_1fr] gap-x-4 gap-y-2.5">
           <dt className="text-muted">Hours</dt>
-          <dd className="font-mono text-[13px] leading-6">
-            {venue.opening_hours ?? "Not listed"}
+          <dd className="tabular-nums">
+            {hours.length ? (
+              <ul className="space-y-0.5">
+                {hours.map((line, i) => (
+                  <li key={i}>{line}</li>
+                ))}
+              </ul>
+            ) : (
+              "Not listed"
+            )}
           </dd>
           <dt className="text-muted">Website</dt>
           <dd className="truncate">

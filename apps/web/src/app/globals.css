@@ -17,25 +17,8 @@
   --sage-tint: #e3ece3;
   --dot-unrated: #b9b1af;
   --quiet-ease: cubic-bezier(0.19, 1, 0.22, 1);
+  /* Light only, whatever the system theme. */
   color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page: #1c1b1b;
-    --tile: #2a2626;
-    --tile-hover: #332e2e;
-    --ink: #ede6e4;
-    --muted: #a8a09e;
-    --line: #3b3737;
-    --rose: #e8a3a6;
-    --rose-ink: #e8a3a6;
-    --sage: #a9c2ac;
-    --sage-ink: #a9c2ac;
-    --sage-tint: #263027;
-    --dot-unrated: #6b6463;
-    color-scheme: dark;
-  }
 }
 
 @theme inline {
@@ -51,7 +34,6 @@
   --color-sage-ink: var(--sage-ink);
   --color-sage-tint: var(--sage-tint);
   --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --radius-soft: 0.4rem;
   --ease-quiet: var(--quiet-ease);
 }
@@ -70,13 +52,10 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Tiny mono labels: the only place the mono face appears. */
+/* Small quiet labels (section names, card meta). Sentence case, never all caps. */
 .label {
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   line-height: 1.4;
 }
 
@@ -112,8 +91,8 @@ body {
 /* MapLibre chrome. !important beats MapLibre's own higher-specificity rules
    (e.g. .maplibregl-compact sets a white background). */
 .maplibregl-ctrl.maplibregl-ctrl-attrib {
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 10px;
+  font-family: var(--font-hanken), ui-sans-serif, sans-serif;
+  font-size: 11px;
   background: color-mix(in srgb, var(--page) 88%, transparent) !important;
   color: var(--muted) !important;
   border-radius: 0.4rem;
@@ -126,10 +105,4 @@ body {
   border: 1px solid var(--line);
   border-radius: 0.4rem !important;
   box-shadow: none !important;
-}
-@media (prefers-color-scheme: dark) {
-  .maplibregl-ctrl-group button .maplibregl-ctrl-icon,
-  .maplibregl-ctrl-attrib-button {
-    filter: invert(0.9);
-  }
 }

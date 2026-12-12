@@ -36,11 +36,7 @@ interface Props {
   onViewChange: (view: MapView) => void;
 }
 
-const STYLES = {
-  light: "https://tiles.openfreemap.org/styles/positron",
-  dark: "https://tiles.openfreemap.org/styles/dark",
-};
-const DARK = "(prefers-color-scheme: dark)";
+const STYLE = "https://tiles.openfreemap.org/styles/positron";
 
 export default function VenueMap(props: Props) {
   const container = useRef<HTMLDivElement>(null);
@@ -53,10 +49,9 @@ export default function VenueMap(props: Props) {
 
   useEffect(() => {
     if (!container.current) return;
-    const media = window.matchMedia(DARK);
     const m = new MlMap({
       container: container.current,
-      style: media.matches ? STYLES.dark : STYLES.light,
+      style: STYLE,
       center: [props.initialCenter.lng, props.initialCenter.lat],
       zoom: props.initialZoom,
       minZoom: 9,
@@ -71,8 +66,8 @@ export default function VenueMap(props: Props) {
     m.addControl(new AttributionControl({ compact: true }), "top-left");
     map.current = m;
 
-    // Runs on first load and again after every theme switch (setStyle drops our layers).
     m.on("style.load", () => {
+      noCapitals(m);
       addLayers(m);
       syncData(m, latest.current);
     });
@@ -89,11 +84,7 @@ export default function VenueMap(props: Props) {
     );
     m.on("mouseleave", "venue-dots", () => (m.getCanvas().style.cursor = ""));
 
-    const onTheme = () =>
-      m.setStyle(media.matches ? STYLES.dark : STYLES.light);
-    media.addEventListener("change", onTheme);
     return () => {
-      media.removeEventListener("change", onTheme);
       m.remove();
       map.current = null;
     };
@@ -134,6 +125,19 @@ export default function VenueMap(props: Props) {
       />
     </div>
   );
+}
+
+// The base map style draws some place names in capitals ("CHINATOWN"); show them
+// as written instead.
+function noCapitals(m: MlMap) {
+  for (const layer of m.getStyle().layers) {
+    if (
+      layer.type === "symbol" &&
+      m.getLayoutProperty(layer.id, "text-transform")
+    ) {
+      m.setLayoutProperty(layer.id, "text-transform", "none");
+    }
+  }
 }
 
 function token(name: string) {

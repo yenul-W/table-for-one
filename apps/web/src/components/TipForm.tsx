@@ -38,7 +38,7 @@ export function TipForm({ venueId }: { venueId: string }) {
     if (!window.turnstile || !widget.current || widgetId.current) return;
     widgetId.current = window.turnstile.render(widget.current, {
       sitekey: SITE_KEY,
-      theme: "auto",
+      theme: "light",
       size: "flexible",
       appearance: "interaction-only",
       callback: (t: string) => setToken(t),
