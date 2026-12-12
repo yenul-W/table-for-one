@@ -6,3 +6,4 @@ export * from "./score";
 export * from "./solo-tags";
 export * from "./venue-query";
 export * from "./tips";
+export * from "./hours";
