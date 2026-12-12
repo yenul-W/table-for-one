@@ -1,10 +1,12 @@
 import {
   amenityLabel,
+  chainFor,
   formatDistance,
   tagLabel,
   type VenueSummary,
 } from "@table-for-one/core";
 import Link from "next/link";
+import { ChainMark } from "../ChainMark";
 import { Stools } from "../Stools";
 
 interface Props {
@@ -19,6 +21,7 @@ export function VenueCard({ venue, selected, onHover }: Props) {
     venue.suburb,
     formatDistance(venue.distance_m),
   ].filter(Boolean);
+  const chain = chainFor(venue.brand_wikidata);
 
   return (
     <li id={`venue-${venue.id}`}>
@@ -31,11 +34,17 @@ export function VenueCard({ venue, selected, onHover }: Props) {
           selected ? "ring-2 ring-rose" : ""
         }`}
       >
-        <p className="label text-muted">{meta.join(" · ")}</p>
-        <h3 className="mt-1.5 text-[1.2rem] leading-snug font-medium tracking-[-0.02em]">
-          {venue.name}
-        </h3>
-        {venue.cuisine.length > 0 && (
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <p className="label text-muted">{meta.join(" · ")}</p>
+            <h3 className="mt-1.5 text-[1.2rem] leading-snug font-medium tracking-[-0.02em]">
+              {venue.name}
+            </h3>
+            {chain && <p className="text-sm text-muted">{chain.tagline}</p>}
+          </div>
+          {chain && <ChainMark chain={chain} />}
+        </div>
+        {!chain && venue.cuisine.length > 0 && (
           <p className="text-sm text-muted capitalize">
             {venue.cuisine.slice(0, 3).join(" · ").replaceAll("_", " ")}
           </p>

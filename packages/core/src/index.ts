@@ -7,3 +7,4 @@ export * from "./solo-tags";
 export * from "./venue-query";
 export * from "./tips";
 export * from "./hours";
+export * from "./chains";

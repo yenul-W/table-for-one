@@ -1,5 +1,6 @@
 import {
   amenityLabel,
+  chainFor,
   formatOpeningHours,
   tagLabel,
   type SoloTag,
@@ -9,6 +10,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
+import { ChainMark } from "@/components/ChainMark";
 import { Stools } from "@/components/Stools";
 import { TipForm } from "@/components/TipForm";
 import { quietLink, Wordmark } from "@/components/Wordmark";
@@ -61,6 +63,7 @@ async function Venue({
   ][];
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${venue.lat},${venue.lng}`;
   const hours = formatOpeningHours(venue.opening_hours ?? "");
+  const chain = chainFor(venue.brand_wikidata);
 
   return (
     <article className="mt-8">
@@ -69,9 +72,17 @@ async function Venue({
           {amenityLabel(venue.amenity)}
           {venue.suburb ? ` in ${venue.suburb}` : ""}
         </p>
-        <h1 className="mt-3 text-[clamp(2.25rem,7vw,3.5rem)] leading-[0.98] font-medium tracking-[-0.04em]">
-          {venue.name}
-        </h1>
+        <div className="mt-3 flex items-start justify-between gap-4">
+          <div className="min-w-0">
+            <h1 className="text-[clamp(2.25rem,7vw,3.5rem)] leading-[0.98] font-medium tracking-[-0.04em]">
+              {venue.name}
+            </h1>
+            {chain && (
+              <p className="mt-2 text-[1.05rem] text-ink">{chain.tagline}</p>
+            )}
+          </div>
+          {chain && <ChainMark chain={chain} size={64} />}
+        </div>
         <p className="mt-3 text-muted">
           {[venue.address, venue.suburb].filter(Boolean).join(", ") || "Sydney"}
           {venue.cuisine.length > 0 && (
@@ -172,7 +183,11 @@ async function Venue({
       )}
 
       <footer className="mt-10 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4 text-sm text-muted">
-        <span>Details from OpenStreetMap.</span>
+        <span>
+          Details from OpenStreetMap.
+          {chain &&
+            ` Logos belong to their owners. Table for One isn't affiliated with ${chain.name}.`}
+        </span>
         <a
           href={`https://www.openstreetmap.org/${venue.osm_type}/${venue.osm_id}`}
           rel="noopener"

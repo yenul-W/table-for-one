@@ -56,7 +56,7 @@ export async function searchSuburbs(db: Db, q: string): Promise<SuburbMatch[]> {
 }
 
 const VENUE_COLUMNS =
-  "id, name, amenity, address, suburb, cuisine, opening_hours, website, lng, lat, osm_type, osm_id, google_place_id, created_at, last_seen_at";
+  "id, name, amenity, address, suburb, cuisine, opening_hours, website, lng, lat, osm_type, osm_id, google_place_id, brand, brand_wikidata, created_at, last_seen_at";
 
 export async function getVenue(
   db: Db,

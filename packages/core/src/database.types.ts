@@ -111,6 +111,8 @@ export type Database = {
         Row: {
           address: string | null
           amenity: string
+          brand: string | null
+          brand_wikidata: string | null
           created_at: string
           cuisine: string[]
           google_place_id: string | null
@@ -130,6 +132,8 @@ export type Database = {
         Insert: {
           address?: string | null
           amenity: string
+          brand?: string | null
+          brand_wikidata?: string | null
           created_at?: string
           cuisine?: string[]
           google_place_id?: string | null
@@ -148,6 +152,8 @@ export type Database = {
         Update: {
           address?: string | null
           amenity?: string
+          brand?: string | null
+          brand_wikidata?: string | null
           created_at?: string
           cuisine?: string[]
           google_place_id?: string | null
@@ -212,6 +218,7 @@ export type Database = {
         }
         Returns: {
           amenity: string
+          brand_wikidata: string
           cuisine: string[]
           distance_m: number
           id: string
