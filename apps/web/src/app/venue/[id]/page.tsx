@@ -9,6 +9,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
 import { Stools } from "@/components/Stools";
+import { TipForm } from "@/components/TipForm";
 import { quietLink, Wordmark } from "@/components/Wordmark";
 import { getVenueCached } from "@/lib/venue";
 
@@ -104,10 +105,18 @@ async function Venue({
           </ul>
         ) : (
           <p className="max-w-prose text-muted">
-            No one has shared a tip yet. Once tips open, you&apos;ll be able to
-            say whether there&apos;s a counter, bar stools or an easy walk-in.
+            No one has shared a tip yet. If you&apos;ve eaten here alone, you
+            could be the first.
           </p>
         )}
+      </Section>
+
+      <Section title="Ate here alone?">
+        <p className="mb-5 max-w-prose text-muted">
+          Leave a short tip for the next person. It goes up once it&apos;s been
+          checked.
+        </p>
+        <TipForm venueId={venue.id} />
       </Section>
 
       <Section title="Details">

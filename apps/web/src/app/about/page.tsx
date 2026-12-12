@@ -35,8 +35,9 @@ export default function AboutPage() {
           <h2 className="label text-muted">How ratings work</h2>
           <p className="mt-4 max-w-prose">
             Each place can earn up to five stools from tips by people who ate
-            there alone. Newer tips count for more. Tips open soon, so most
-            places aren&apos;t rated yet.
+            there alone. Newer tips count for more. Tips are checked before they
+            go up. Most places aren&apos;t rated yet, so if you&apos;ve eaten
+            somewhere alone, a tip helps the next person.
           </p>
         </section>
 

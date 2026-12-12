@@ -5,3 +5,4 @@ export * from "./queries";
 export * from "./score";
 export * from "./solo-tags";
 export * from "./venue-query";
+export * from "./tips";

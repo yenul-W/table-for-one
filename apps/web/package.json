@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@next/env": "16.5.1",
+    "@supabase/supabase-js": "^2.120.0",
     "@table-for-one/core": "*",
     "maplibre-gl": "6.21.0",
     "next": "16.5.1",
