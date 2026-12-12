@@ -7,9 +7,9 @@ import {
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, type ReactNode } from "react";
 import { Stools } from "@/components/Stools";
-import { Wordmark } from "@/components/Wordmark";
+import { quietLink, Wordmark } from "@/components/Wordmark";
 import { getVenueCached } from "@/lib/venue";
 
 export async function generateMetadata({
@@ -17,32 +17,32 @@ export async function generateMetadata({
 }: PageProps<"/venue/[id]">): Promise<Metadata> {
   const { id } = await params;
   const detail = await getVenueCached(id);
-  if (!detail) return { title: "Venue not found" };
+  if (!detail) return { title: "Place not found" };
   const { venue } = detail;
   return {
     title: venue.suburb ? `${venue.name}, ${venue.suburb}` : venue.name,
-    description: `Is ${venue.name} good for eating alone? Solo-dining notes for this ${amenityLabel(venue.amenity).toLowerCase()} in ${venue.suburb ?? "Sydney"}.`,
+    description: `Is ${venue.name} easy to eat at on your own? Notes for this ${amenityLabel(venue.amenity).toLowerCase()} in ${venue.suburb ?? "Sydney"}.`,
   };
 }
 
 export default function VenuePage({ params }: PageProps<"/venue/[id]">) {
   return (
-    <main className="mx-auto w-full max-w-2xl flex-1 px-4 pt-5 pb-16">
+    <main className="mx-auto w-full max-w-2xl flex-1 px-4 pt-4 pb-20">
       <nav className="flex items-center justify-between">
         <Wordmark />
-        <Link
-          href="/"
-          className="font-mono text-xs tracking-wider uppercase hover:text-tomato"
-        >
-          ← Map
+        <Link href="/" className={`text-sm ${quietLink}`}>
+          ← Back to map
         </Link>
       </nav>
-      <Suspense fallback={<DocketSkeleton />}>
+      <Suspense fallback={<VenueSkeleton />}>
         <Venue params={params} />
       </Suspense>
     </main>
   );
 }
+
+const textLink =
+  "underline decoration-line underline-offset-4 transition-colors duration-[350ms] hover:decoration-rose";
 
 async function Venue({
   params,
@@ -60,74 +60,70 @@ async function Venue({
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${venue.lat},${venue.lng}`;
 
   return (
-    <article className="docket rise mt-8 px-5 pt-6 pb-5 sm:px-8 sm:pt-8">
-      <p className="font-mono text-[10px] tracking-[0.18em] text-ink-faint uppercase">
-        Table 1 · Covers 1 · {amenityLabel(venue.amenity)}
-      </p>
-      <h1 className="mt-2 font-display text-4xl leading-[1.05] sm:text-5xl">
-        {venue.name}
-      </h1>
-      <p className="mt-2 text-ink-soft">
-        {[venue.address, venue.suburb].filter(Boolean).join(", ") || "Sydney"}
-      </p>
-      {venue.cuisine.length > 0 && (
-        <p className="mt-1 text-sm text-ink-soft capitalize">
-          {venue.cuisine.join(" · ").replaceAll("_", " ")}
+    <article className="mt-8">
+      <header className="rounded-soft bg-tile px-5 pt-5 pb-6 sm:px-7 sm:pt-6 sm:pb-8">
+        <p className="label text-muted">
+          {amenityLabel(venue.amenity)}
+          {venue.suburb ? ` in ${venue.suburb}` : ""}
         </p>
-      )}
+        <h1 className="mt-3 text-[clamp(2.25rem,7vw,3.5rem)] leading-[0.98] font-medium tracking-[-0.04em]">
+          {venue.name}
+        </h1>
+        <p className="mt-3 text-muted">
+          {[venue.address, venue.suburb].filter(Boolean).join(", ") || "Sydney"}
+          {venue.cuisine.length > 0 && (
+            <span className="capitalize">
+              {" · "}
+              {venue.cuisine.join(", ").replaceAll("_", " ")}
+            </span>
+          )}
+        </p>
+      </header>
 
-      <section className="rule-dashed mt-6 pt-5" aria-labelledby="solo">
-        <div className="flex items-center justify-between gap-4">
-          <h2
-            id="solo"
-            className="font-mono text-xs tracking-[0.14em] uppercase"
-          >
-            For one
-          </h2>
-          <Stools score={soloScore} size={20} />
-        </div>
+      <Section
+        title="Eating alone here"
+        aside={<Stools score={soloScore} size={18} />}
+      >
         {tagEntries.length > 0 ? (
-          <ul className="mt-4 space-y-1.5">
+          <ul className="space-y-2">
             {tagEntries.map(([tag, n]) => (
               <li
                 key={tag}
                 className="flex items-baseline justify-between gap-4"
               >
-                <span>{tagLabel(tag)}</span>
-                <span className="font-mono text-xs text-ink-faint">
-                  {n} {n === 1 ? "mention" : "mentions"}
+                <span className="rounded-soft bg-sage-tint px-2 py-0.5 text-sage-ink">
+                  {tagLabel(tag)}
+                </span>
+                <span className="text-sm text-muted">
+                  {n === 1
+                    ? "1 person mentioned this"
+                    : `${n} people mentioned this`}
                 </span>
               </li>
             ))}
           </ul>
         ) : (
-          <p className="mt-3 text-sm text-ink-soft">
-            No solo reports yet. Once tips open, diners can say whether
-            there&apos;s a counter, bar seats or a no-fuss walk-in.
+          <p className="max-w-prose text-muted">
+            No one has shared a tip yet. Once tips open, you&apos;ll be able to
+            say whether there&apos;s a counter, bar stools or an easy walk-in.
           </p>
         )}
-      </section>
+      </Section>
 
-      <section className="rule-dashed mt-6 pt-5" aria-labelledby="details">
-        <h2
-          id="details"
-          className="font-mono text-xs tracking-[0.14em] uppercase"
-        >
-          Details
-        </h2>
-        <dl className="mt-3 grid grid-cols-[6rem_1fr] gap-x-4 gap-y-2 text-sm">
-          <dt className="text-ink-faint">Hours</dt>
-          <dd className="font-mono text-xs leading-5">
+      <Section title="Details">
+        <dl className="grid grid-cols-[6.5rem_1fr] gap-x-4 gap-y-2.5">
+          <dt className="text-muted">Hours</dt>
+          <dd className="font-mono text-[13px] leading-6">
             {venue.opening_hours ?? "Not listed"}
           </dd>
-          <dt className="text-ink-faint">Website</dt>
+          <dt className="text-muted">Website</dt>
           <dd className="truncate">
             {venue.website ? (
               <a
                 href={venue.website}
                 rel="noopener nofollow"
                 target="_blank"
-                className="underline decoration-rule underline-offset-4 hover:decoration-tomato"
+                className={textLink}
               >
                 {venue.website
                   .replace(/^https?:\/\/(www\.)?/, "")
@@ -137,53 +133,70 @@ async function Venue({
               "Not listed"
             )}
           </dd>
-          <dt className="text-ink-faint">Directions</dt>
+          <dt className="text-muted">Directions</dt>
           <dd>
             <a
               href={mapsUrl}
               rel="noopener"
               target="_blank"
-              className="underline decoration-rule underline-offset-4 hover:decoration-tomato"
+              className={textLink}
             >
-              Open in maps
+              Open in Maps
             </a>
           </dd>
         </dl>
-      </section>
+      </Section>
 
       {tips.length > 0 && <Tips tips={tips} />}
       {signals.some((s) => s.source === "reddit") && (
         <Sources signals={signals} />
       )}
 
-      <footer className="rule-dashed mt-8 flex flex-wrap items-center justify-between gap-2 pt-4 font-mono text-[10px] text-ink-faint">
-        <span>Venue data © OpenStreetMap contributors</span>
+      <footer className="mt-10 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4 text-sm text-muted">
+        <span>Details from OpenStreetMap.</span>
         <a
           href={`https://www.openstreetmap.org/${venue.osm_type}/${venue.osm_id}`}
           rel="noopener"
           target="_blank"
-          className="underline underline-offset-2 hover:text-tomato"
+          className={textLink}
         >
-          Wrong details? Fix them on OpenStreetMap
+          Something wrong? Fix it on OpenStreetMap
         </a>
       </footer>
     </article>
   );
 }
 
+function Section({
+  title,
+  aside,
+  children,
+}: {
+  title: string;
+  aside?: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <section className="mt-10 border-t border-line pt-4">
+      <div className="mb-4 flex items-center justify-between gap-4">
+        <h2 className="label text-muted">{title}</h2>
+        {aside}
+      </div>
+      {children}
+    </section>
+  );
+}
+
 function Tips({ tips }: { tips: VenueDetail["tips"] }) {
   return (
-    <section className="rule-dashed mt-6 pt-5" aria-labelledby="tips">
-      <h2 id="tips" className="font-mono text-xs tracking-[0.14em] uppercase">
-        Tips from solo diners
-      </h2>
-      <ul className="mt-3 space-y-4">
+    <Section title="From people who ate here alone">
+      <ul className="space-y-5">
         {tips.map((t) => (
           <li key={t.id}>
-            <p className="font-display text-lg leading-snug">“{t.body}”</p>
-            <p className="mt-1 font-mono text-[10px] text-ink-faint">
+            <p className="text-[1.1rem] leading-relaxed">“{t.body}”</p>
+            <p className="mt-1 text-sm text-muted">
               {new Date(t.created_at).toLocaleDateString("en-AU", {
-                month: "short",
+                month: "long",
                 year: "numeric",
               })}
               {t.tags.length > 0 && ` · ${t.tags.map(tagLabel).join(", ")}`}
@@ -191,20 +204,14 @@ function Tips({ tips }: { tips: VenueDetail["tips"] }) {
           </li>
         ))}
       </ul>
-    </section>
+    </Section>
   );
 }
 
 function Sources({ signals }: { signals: VenueDetail["signals"] }) {
   return (
-    <section className="rule-dashed mt-6 pt-5" aria-labelledby="sources">
-      <h2
-        id="sources"
-        className="font-mono text-xs tracking-[0.14em] uppercase"
-      >
-        Where we heard it
-      </h2>
-      <ul className="mt-3 space-y-1 text-sm">
+    <Section title="Mentioned on">
+      <ul className="space-y-1">
         {signals
           .filter((s) => s.source === "reddit")
           .map((s) => (
@@ -213,33 +220,30 @@ function Sources({ signals }: { signals: VenueDetail["signals"] }) {
                 href={s.source_ref}
                 rel="noopener nofollow"
                 target="_blank"
-                className="underline decoration-rule underline-offset-4 hover:decoration-tomato"
+                className={textLink}
               >
                 Reddit thread
               </a>{" "}
-              <span className="font-mono text-[10px] text-ink-faint">
+              <span className="text-sm text-muted">
                 {new Date(s.observed_at).toLocaleDateString("en-AU", {
-                  month: "short",
+                  month: "long",
                   year: "numeric",
                 })}
               </span>
             </li>
           ))}
       </ul>
-    </section>
+    </Section>
   );
 }
 
-function DocketSkeleton() {
+function VenueSkeleton() {
   return (
-    <div
-      className="docket mt-8 animate-pulse px-5 pt-6 pb-5 sm:px-8 sm:pt-8"
-      aria-busy
-    >
-      <div className="h-3 w-40 bg-paper-sunk" />
-      <div className="mt-4 h-10 w-3/4 bg-paper-sunk" />
-      <div className="mt-3 h-4 w-1/2 bg-paper-sunk" />
-      <div className="rule-dashed mt-8 h-24 pt-5" />
+    <div className="mt-8" aria-busy aria-label="Loading place">
+      <div className="h-44 rounded-soft bg-tile" />
+      <div className="mt-10 h-px bg-line" />
+      <div className="mt-6 h-4 w-2/3 rounded-soft bg-tile" />
+      <div className="mt-3 h-4 w-1/2 rounded-soft bg-tile" />
     </div>
   );
 }

@@ -143,9 +143,10 @@ function token(name: string) {
 }
 
 function addLayers(m: MlMap) {
-  const tomato = token("--tomato");
-  const faint = token("--ink-faint");
-  const paper = token("--paper-raised");
+  const rose = token("--rose");
+  const sage = token("--sage");
+  const unrated = token("--dot-unrated");
+  const page = token("--page");
   const ink = token("--ink");
 
   m.addSource("venues", { type: "geojson", data: emptyCollection() });
@@ -167,7 +168,7 @@ function addLayers(m: MlMap) {
         18,
         9,
       ],
-      "circle-color": ["case", ["get", "rated"], tomato, faint],
+      "circle-color": ["case", ["get", "rated"], sage, unrated],
       "circle-stroke-width": [
         "interpolate",
         ["linear"],
@@ -177,7 +178,7 @@ function addLayers(m: MlMap) {
         15,
         1.5,
       ],
-      "circle-stroke-color": paper,
+      "circle-stroke-color": page,
     },
   });
   m.addLayer({
@@ -199,7 +200,7 @@ function addLayers(m: MlMap) {
       ],
       "circle-color": "transparent",
       "circle-stroke-width": 2.5,
-      "circle-stroke-color": tomato,
+      "circle-stroke-color": rose,
     },
   });
   m.addLayer({
@@ -217,7 +218,7 @@ function addLayers(m: MlMap) {
     },
     paint: {
       "text-color": ink,
-      "text-halo-color": paper,
+      "text-halo-color": page,
       "text-halo-width": 1.5,
     },
   });

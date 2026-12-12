@@ -9,63 +9,60 @@ import { Stools } from "../Stools";
 
 interface Props {
   venue: VenueSummary;
-  index: number;
   selected: boolean;
   onHover: (id: string | null) => void;
 }
 
-export function VenueCard({ venue, index, selected, onHover }: Props) {
-  const distance = formatDistance(venue.distance_m);
+export function VenueCard({ venue, selected, onHover }: Props) {
+  const meta = [
+    amenityLabel(venue.amenity),
+    venue.suburb,
+    formatDistance(venue.distance_m),
+  ].filter(Boolean);
+
   return (
-    <li
-      id={`venue-${venue.id}`}
-      className="rise"
-      style={{ animationDelay: `${Math.min(index, 12) * 35}ms` }}
-    >
+    <li id={`venue-${venue.id}`}>
       <Link
         href={`/venue/${venue.id}`}
         onMouseEnter={() => onHover(venue.id)}
         onMouseLeave={() => onHover(null)}
         onFocus={() => onHover(venue.id)}
-        className={`docket block px-4 pt-4 pb-3 transition-transform duration-200 hover:-translate-y-0.5 ${
-          selected ? "ring-2 ring-tomato" : ""
+        className={`group relative block overflow-hidden rounded-soft bg-tile px-4 pt-3.5 pb-4 transition-colors duration-[350ms] hover:bg-tile-hover ${
+          selected ? "ring-2 ring-rose" : ""
         }`}
       >
-        <div className="flex items-center justify-between gap-3 font-mono text-[10px] tracking-[0.14em] text-ink-faint uppercase">
-          <span className="truncate">
-            № {String(index + 1).padStart(3, "0")} ·{" "}
-            {amenityLabel(venue.amenity)}
-            {venue.suburb ? ` · ${venue.suburb}` : ""}
-          </span>
-          {distance && <span className="shrink-0">{distance}</span>}
-        </div>
-        <h3 className="mt-1.5 font-display text-[1.35rem] leading-tight">
+        <p className="label text-muted">{meta.join(" · ")}</p>
+        <h3 className="mt-1.5 text-[1.2rem] leading-snug font-medium tracking-[-0.02em]">
           {venue.name}
         </h3>
         {venue.cuisine.length > 0 && (
-          <p className="mt-0.5 text-sm text-ink-soft capitalize">
+          <p className="text-sm text-muted capitalize">
             {venue.cuisine.slice(0, 3).join(" · ").replaceAll("_", " ")}
           </p>
         )}
-        <div className="rule-dashed mt-3 flex flex-wrap items-center justify-between gap-2 pt-2.5">
+        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5">
           <Stools score={venue.solo_score} />
           {venue.tags.length > 0 ? (
             <ul className="flex flex-wrap gap-1">
               {venue.tags.slice(0, 2).map((t) => (
                 <li
                   key={t}
-                  className="bg-tomato-soft px-1.5 py-0.5 font-mono text-[10px] text-ink"
+                  className="rounded-soft bg-sage-tint px-1.5 py-0.5 text-xs text-sage-ink"
                 >
                   {tagLabel(t)}
                 </li>
               ))}
             </ul>
           ) : (
-            <span className="font-mono text-[10px] text-ink-faint">
-              No solo reports yet
-            </span>
+            <span className="text-xs text-muted">Not rated yet</span>
           )}
         </div>
+        <span
+          aria-hidden
+          className="reveal label absolute right-0 bottom-0 rounded-tl-soft bg-page px-3 py-1.5 text-ink"
+        >
+          View place →
+        </span>
       </Link>
     </li>
   );

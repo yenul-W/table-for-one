@@ -66,7 +66,7 @@ export function SuburbSearch({
           open && shown[active] ? `${listId}-${active}` : undefined
         }
         autoComplete="off"
-        placeholder="Suburb — Newtown, Surry Hills…"
+        placeholder="Search a suburb, like Newtown"
         value={q}
         onChange={(e) => {
           setQ(e.target.value);
@@ -89,13 +89,13 @@ export function SuburbSearch({
             setOpen(false);
           }
         }}
-        className="w-full border-b-2 border-ink bg-transparent py-2 pr-2 font-display text-xl placeholder:text-ink-faint focus:border-tomato focus:outline-none"
+        className="w-full border-b border-line bg-transparent py-2 pr-2 text-[1.2rem] tracking-[-0.02em] placeholder:text-muted focus:border-ink focus:outline-none"
       />
       {open && shown.length > 0 && (
         <ul
           id={listId}
           role="listbox"
-          className="docket absolute inset-x-0 top-full z-30 mt-2 max-h-72 overflow-auto py-1"
+          className="absolute inset-x-0 top-full z-30 mt-2 max-h-72 overflow-auto rounded-soft border border-line bg-page py-1"
         >
           {shown.map((m, i) => (
             <li
@@ -109,13 +109,11 @@ export function SuburbSearch({
               }}
               onMouseEnter={() => setActive(i)}
               className={`flex cursor-pointer items-baseline justify-between px-3 py-2 ${
-                i === active ? "bg-tomato-soft" : ""
+                i === active ? "bg-tile" : ""
               }`}
             >
               <span>{m.suburb}</span>
-              <span className="font-mono text-xs text-ink-faint">
-                {m.venue_count} places
-              </span>
+              <span className="label text-muted">{m.venue_count} places</span>
             </li>
           ))}
         </ul>

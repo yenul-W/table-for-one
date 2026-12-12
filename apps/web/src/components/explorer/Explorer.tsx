@@ -18,9 +18,7 @@ import type { MapTarget, MapView } from "./VenueMap";
 
 const VenueMap = dynamic(() => import("./VenueMap"), {
   ssr: false,
-  loading: () => (
-    <div className="absolute inset-0 animate-pulse bg-paper-sunk" />
-  ),
+  loading: () => <div className="absolute inset-0 bg-tile" />,
 });
 
 // Town Hall, where most of Sydney's counter seats cluster.
@@ -43,6 +41,9 @@ function tooLarge(view: MapView | null) {
     bbox.maxLng - bbox.minLng > MAX_SPAN || bbox.maxLat - bbox.minLat > MAX_SPAN
   );
 }
+
+const control =
+  "rounded-soft border border-line px-3 py-1.5 text-sm transition-colors duration-[350ms] hover:border-ink";
 
 export function Explorer() {
   const [view, setView] = useState<MapView | null>(null);
@@ -106,7 +107,9 @@ export function Explorer() {
 
   function locate() {
     if (!navigator.geolocation)
-      return setNote("Your browser can't share a location.");
+      return setNote(
+        "Your browser can't share a location. Search a suburb instead.",
+      );
     setLocating(true);
     setNote(null);
     navigator.geolocation.getCurrentPosition(
@@ -120,7 +123,7 @@ export function Explorer() {
           at.lat < SYDNEY.maxLat;
         if (!inSydney)
           return setNote(
-            "You look to be outside Sydney, so the map stays put.",
+            "You seem to be outside Sydney, so the map stays where it is.",
           );
         setMe(at);
         setSort("distance");
@@ -128,7 +131,9 @@ export function Explorer() {
       },
       () => {
         setLocating(false);
-        setNote("Couldn't get your location. Check the browser's permission.");
+        setNote(
+          "Couldn't find you. Allow location in your browser, or search a suburb instead.",
+        );
       },
       { enableHighAccuracy: true, timeout: 10_000, maximumAge: 60_000 },
     );
@@ -150,8 +155,8 @@ export function Explorer() {
       </div>
 
       <section
-        aria-label="Venues"
-        className={`absolute inset-x-0 bottom-0 z-20 flex flex-col border-t border-rule bg-paper transition-[height] duration-300 ease-out lg:relative lg:order-1 lg:h-full lg:min-h-0 lg:border-t-0 lg:border-r ${
+        aria-label="Places"
+        className={`absolute inset-x-0 bottom-0 z-20 flex flex-col rounded-t-[0.8rem] border-t border-line bg-page transition-[height] duration-500 ease-quiet lg:relative lg:order-1 lg:h-full lg:min-h-0 lg:rounded-none lg:border-t-0 lg:border-r ${
           sheetOpen ? "h-[85dvh]" : "h-[42dvh]"
         }`}
       >
@@ -159,107 +164,133 @@ export function Explorer() {
           type="button"
           onClick={() => setSheetOpen((o) => !o)}
           aria-expanded={sheetOpen}
-          aria-label={sheetOpen ? "Shrink the list" : "Expand the list"}
-          className="flex justify-center py-2 lg:hidden"
+          aria-label={sheetOpen ? "Show fewer places" : "Show more places"}
+          className="flex justify-center py-2.5 lg:hidden"
         >
-          <span className="h-1 w-10 rounded-full bg-rule" />
+          <span className="h-1 w-9 rounded-full bg-line" />
         </button>
 
-        <div className="space-y-4 px-4 pb-3 lg:px-6 lg:pt-6">
-          <SuburbSearch
-            onPick={(_, bbox) => {
-              setMe(null);
-              setSort("score");
-              setTarget({ kind: "bounds", bbox, key: Date.now() });
-            }}
-          />
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+          <div className="px-4 pb-4 lg:px-7 lg:pt-8">
+            <h1 className="hidden text-[clamp(3rem,5.2vw,4.5rem)] leading-[0.92] font-medium tracking-[-0.045em] lg:block">
+              Table <br />
+              for <span className="text-rose-ink">One</span>
+            </h1>
+            <p className="max-w-[24rem] text-ink lg:mt-5 lg:text-[1.05rem]">
+              Quiet places to eat on your own in Sydney. Counter seats, bar
+              stools, and nobody asking “just one?”
+            </p>
+            <p className="mt-1.5 hidden text-sm text-muted lg:block">
+              Ratings come from people who ate there alone. Tips open soon.
+            </p>
+          </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={locate}
-              disabled={locating}
-              className="inline-flex items-center gap-1.5 bg-ink px-3 py-1.5 font-mono text-xs text-paper transition-opacity disabled:opacity-60"
-            >
-              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden>
-                <circle cx="6" cy="6" r="2.5" fill="currentColor" />
-                <circle cx="6" cy="6" r="5" stroke="currentColor" fill="none" />
-              </svg>
-              {locating ? "Locating…" : "Near me"}
-            </button>
-            <div
-              role="group"
-              aria-label="Sort"
-              className="inline-flex border border-ink font-mono text-xs"
-            >
-              {(
-                [
-                  ["score", "Best for solo"],
-                  ["distance", "Nearest"],
-                ] as const
-              ).map(([value, label]) => (
-                <button
-                  key={value}
-                  type="button"
-                  aria-pressed={sort === value}
-                  onClick={() => setSort(value)}
-                  className={`px-2.5 py-1.5 ${sort === value ? "bg-ink text-paper" : ""}`}
-                >
-                  {label}
-                </button>
-              ))}
+          <div className="sticky top-0 z-10 space-y-3 border-b border-line bg-page px-4 pt-2 pb-4 lg:px-7">
+            <SuburbSearch
+              onPick={(_, bbox) => {
+                setMe(null);
+                setSort("score");
+                setTarget({ kind: "bounds", bbox, key: Date.now() });
+              }}
+            />
+
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={locate}
+                disabled={locating}
+                className={`${control} inline-flex items-center gap-1.5 disabled:opacity-60`}
+              >
+                <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden>
+                  <circle cx="6" cy="6" r="2.25" fill="currentColor" />
+                  <circle
+                    cx="6"
+                    cy="6"
+                    r="5"
+                    stroke="currentColor"
+                    fill="none"
+                  />
+                </svg>
+                {locating ? "Finding you…" : "Near me"}
+              </button>
+              <div
+                role="group"
+                aria-label="Sort"
+                className="flex gap-4 text-sm"
+              >
+                {(
+                  [
+                    ["score", "Best for one"],
+                    ["distance", "Closest"],
+                  ] as const
+                ).map(([value, label]) => (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-pressed={sort === value}
+                    onClick={() => setSort(value)}
+                    className={`transition-colors duration-[350ms] ${
+                      sort === value
+                        ? "text-ink underline decoration-rose underline-offset-[6px]"
+                        : "text-muted hover:text-ink"
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            {note && <p className="text-sm text-rose-ink">{note}</p>}
+
+            <div className="-mx-4 overflow-x-auto px-4 lg:mx-0 lg:overflow-visible lg:px-0">
+              <ul
+                aria-label="Only show places with"
+                className="flex gap-1.5 lg:flex-wrap"
+              >
+                {SOLO_TAGS.map((tag) => {
+                  const on = tags.includes(tag);
+                  return (
+                    <li key={tag} className="shrink-0">
+                      <button
+                        type="button"
+                        aria-pressed={on}
+                        onClick={() => toggleTag(tag)}
+                        className={`inline-flex items-center gap-1 rounded-soft border px-2.5 py-1 text-[13px] whitespace-nowrap transition-colors duration-[350ms] ${
+                          on
+                            ? "border-sage bg-sage-tint text-sage-ink"
+                            : "border-line hover:border-ink"
+                        }`}
+                      >
+                        {on && <span aria-hidden>✓</span>}
+                        {tagLabel(tag)}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
           </div>
-          {note && <p className="font-mono text-xs text-tomato">{note}</p>}
 
-          <div className="-mx-4 overflow-x-auto px-4 lg:mx-0 lg:overflow-visible lg:px-0">
-            <ul
-              aria-label="Filter by solo-friendly features"
-              className="flex gap-1.5 lg:flex-wrap"
-            >
-              {SOLO_TAGS.map((tag) => {
-                const on = tags.includes(tag);
-                return (
-                  <li key={tag} className="shrink-0">
-                    <button
-                      type="button"
-                      aria-pressed={on}
-                      onClick={() => toggleTag(tag)}
-                      className={`border px-2.5 py-1 text-xs whitespace-nowrap transition-colors ${
-                        on
-                          ? "border-tomato bg-tomato text-on-tomato"
-                          : "border-rule hover:border-ink"
-                      }`}
-                    >
-                      {tagLabel(tag)}
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
+          <div className="px-4 pt-4 pb-10 lg:px-7">
+            <StatusLine
+              status={zoomedOut ? "too-large" : status}
+              count={venues.length}
+              filtered={tags.length > 0}
+              onRetry={() => setRetry((r) => r + 1)}
+            />
+            {venues.length > 0 && !zoomedOut && (
+              <ol className="mt-3 space-y-2">
+                {venues.map((v) => (
+                  <VenueCard
+                    key={v.id}
+                    venue={v}
+                    selected={v.id === selected}
+                    onHover={setSelected}
+                  />
+                ))}
+              </ol>
+            )}
           </div>
-        </div>
-
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-3 pb-8 lg:px-6">
-          <StatusLine
-            status={zoomedOut ? "too-large" : status}
-            count={venues.length}
-            filtered={tags.length > 0}
-            onRetry={() => setRetry((r) => r + 1)}
-          />
-          {venues.length > 0 && !zoomedOut && (
-            <ol className="mt-4 space-y-5">
-              {venues.map((v, i) => (
-                <VenueCard
-                  key={v.id}
-                  venue={v}
-                  index={i}
-                  selected={v.id === selected}
-                  onHover={setSelected}
-                />
-              ))}
-            </ol>
-          )}
         </div>
       </section>
     </div>
@@ -277,23 +308,19 @@ function StatusLine({
   filtered: boolean;
   onRetry: () => void;
 }) {
-  const base = "font-mono text-xs text-ink-soft";
+  const base = "label text-muted";
   if (status === "idle" || (status === "loading" && count === 0))
-    return (
-      <p className={base}>
-        Pulling dockets<span className="animate-pulse">_</span>
-      </p>
-    );
+    return <p className={base}>Looking around…</p>;
   if (status === "too-large")
-    return <p className={base}>Zoom in to see places to eat.</p>;
+    return <p className={base}>Zoom in a little to see places.</p>;
   if (status === "error")
     return (
-      <p className={base}>
-        Couldn&apos;t load venues.{" "}
+      <p className="text-sm text-muted">
+        Couldn&apos;t load places. Check your connection, then try again.{" "}
         <button
           type="button"
           onClick={onRetry}
-          className="text-tomato underline"
+          className="text-ink underline decoration-rose underline-offset-4"
         >
           Try again
         </button>
@@ -301,20 +328,17 @@ function StatusLine({
     );
   if (count === 0)
     return (
-      <p className={base}>
+      <p className="text-sm text-muted">
         {filtered
-          ? "Nothing here with those features yet. Ratings build up as diners share tips."
-          : "No places in view. Try moving the map."}
+          ? "Nothing here matches yet. Ratings grow as people share tips."
+          : "No places in this part of the map. Try moving it."}
       </p>
     );
   return (
     <p className={base}>
       {count >= RESULT_CAP
-        ? `Top ${RESULT_CAP} in view, zoom in for more`
-        : `${count} places in view`}
-      {status === "loading" && (
-        <span className="animate-pulse"> · updating</span>
-      )}
+        ? `Showing ${RESULT_CAP} places. Zoom in to see more.`
+        : `${count} places here`}
     </p>
   );
 }

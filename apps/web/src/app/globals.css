@@ -1,152 +1,131 @@
 @import "tailwindcss";
 
-/* "A docket at the pass": warm paper, ink, one tomato accent. Dark = after service. */
+/* Quiet by design: white space, one soft blush, and sage for "good for one".
+   Rose and sage at full strength are for graphics only; text uses ink, muted or
+   the -ink variants (all ≥ 4.5:1). */
 :root {
-  --paper: #f3eee2;
-  --paper-raised: #fbf8f1;
-  --paper-sunk: #e9e2d2;
-  --ink: #1d1a16;
-  --ink-soft: #5e564b;
-  --ink-faint: #73695a;
-  --rule: #d5cab5;
-  --tomato: #c93b26;
-  --tomato-soft: #f3d5cc;
-  --on-tomato: #fff8f2;
-  --shadow: 0 1px 0 rgb(29 26 22 / 0.06), 0 8px 24px -12px rgb(29 26 22 / 0.25);
-  --grain-opacity: 0.35;
+  --page: #ffffff;
+  --tile: #fbe3e1;
+  --tile-hover: #f8d6d3;
+  --ink: #3d3938;
+  --muted: #6e6665;
+  --line: #e6e1df;
+  --rose: #c9787d;
+  --rose-ink: #a4545a;
+  --sage: #7f9a83;
+  --sage-ink: #4f6b54;
+  --sage-tint: #e3ece3;
+  --dot-unrated: #b9b1af;
+  --quiet-ease: cubic-bezier(0.19, 1, 0.22, 1);
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #14120f;
-    --paper-raised: #1d1a16;
-    --paper-sunk: #0e0d0b;
-    --ink: #efe7d7;
-    --ink-soft: #b3a998;
-    --ink-faint: #968c7c;
-    --rule: #3a342b;
-    --tomato: #ff6b4d;
-    --tomato-soft: #3d1d16;
-    --on-tomato: #1a0d09;
-    --shadow: 0 1px 0 rgb(0 0 0 / 0.4), 0 10px 30px -12px rgb(0 0 0 / 0.7);
-    --grain-opacity: 0.18;
+    --page: #1c1b1b;
+    --tile: #2a2626;
+    --tile-hover: #332e2e;
+    --ink: #ede6e4;
+    --muted: #a8a09e;
+    --line: #3b3737;
+    --rose: #e8a3a6;
+    --rose-ink: #e8a3a6;
+    --sage: #a9c2ac;
+    --sage-ink: #a9c2ac;
+    --sage-tint: #263027;
+    --dot-unrated: #6b6463;
     color-scheme: dark;
   }
 }
 
 @theme inline {
-  --color-paper: var(--paper);
-  --color-paper-raised: var(--paper-raised);
-  --color-paper-sunk: var(--paper-sunk);
+  --color-page: var(--page);
+  --color-tile: var(--tile);
+  --color-tile-hover: var(--tile-hover);
   --color-ink: var(--ink);
-  --color-ink-soft: var(--ink-soft);
-  --color-ink-faint: var(--ink-faint);
-  --color-rule: var(--rule);
-  --color-tomato: var(--tomato);
-  --color-tomato-soft: var(--tomato-soft);
-  --color-on-tomato: var(--on-tomato);
-  --font-display: var(--font-gloock);
-  --font-sans: var(--font-instrument-sans);
-  --font-mono: var(--font-dm-mono);
-  --shadow-docket: var(--shadow);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-rose: var(--rose);
+  --color-rose-ink: var(--rose-ink);
+  --color-sage: var(--sage);
+  --color-sage-ink: var(--sage-ink);
+  --color-sage-tint: var(--sage-tint);
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --radius-soft: 0.4rem;
+  --ease-quiet: var(--quiet-ease);
 }
 
 html {
-  background: var(--paper);
+  background: var(--page);
 }
 
 body {
-  background: var(--paper);
+  background: var(--page);
   color: var(--ink);
-  font-family: var(--font-instrument-sans), ui-sans-serif, sans-serif;
+  font-family: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Paper grain, kept faint so text stays crisp. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 60;
-  opacity: var(--grain-opacity);
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.11 0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+/* Tiny mono labels: the only place the mono face appears. */
+.label {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.4;
 }
 
-@media (prefers-color-scheme: dark) {
-  body::before {
-    mix-blend-mode: screen;
-  }
+/* A label that slides up from a tile's bottom edge on hover or keyboard focus. */
+.reveal {
+  transform: translateY(100%);
+  transition: transform 700ms var(--quiet-ease);
 }
-
-/* A docket: perforated top edge, like a ticket torn off the printer. */
-.docket {
-  position: relative;
-  background: var(--paper-raised);
-  box-shadow: var(--shadow);
+.group:focus-visible .reveal {
+  transform: none;
 }
-.docket::before {
-  content: "";
-  position: absolute;
-  inset: -5px 0 auto;
-  height: 10px;
-  background: radial-gradient(
-      circle at 5px 5px,
-      var(--paper) 3.5px,
-      transparent 4px
-    )
-    0 0 / 12px 10px repeat-x;
-}
-
-.rule-dashed {
-  border-top: 1px dashed var(--rule);
-}
-
-:focus-visible {
-  outline: 2px solid var(--tomato);
-  outline-offset: 2px;
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .reveal {
     transform: none;
   }
 }
-.rise {
-  animation: rise 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rise {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
-/* MapLibre chrome, matched to the paper. !important beats MapLibre's own
-   higher-specificity rules (e.g. .maplibregl-compact sets a white background). */
+/* MapLibre chrome. !important beats MapLibre's own higher-specificity rules
+   (e.g. .maplibregl-compact sets a white background). */
 .maplibregl-ctrl.maplibregl-ctrl-attrib {
-  font-family: var(--font-dm-mono), ui-monospace, monospace;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 10px;
-  background: color-mix(
-    in srgb,
-    var(--paper-raised) 88%,
-    transparent
-  ) !important;
-  color: var(--ink-soft) !important;
+  background: color-mix(in srgb, var(--page) 88%, transparent) !important;
+  color: var(--muted) !important;
+  border-radius: 0.4rem;
 }
 .maplibregl-ctrl-attrib a {
-  color: var(--ink-soft) !important;
+  color: var(--muted) !important;
 }
 .maplibregl-ctrl-group {
-  background: var(--paper-raised) !important;
-  box-shadow: var(--shadow) !important;
+  background: var(--page) !important;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem !important;
+  box-shadow: none !important;
 }
 @media (prefers-color-scheme: dark) {
   .maplibregl-ctrl-group button .maplibregl-ctrl-icon,

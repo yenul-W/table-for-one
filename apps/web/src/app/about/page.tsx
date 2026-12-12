@@ -1,83 +1,72 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Wordmark } from "@/components/Wordmark";
+import { quietLink, Wordmark } from "@/components/Wordmark";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Why Table for One exists, where its data comes from, and how solo ratings work.",
+    "Who Table for One is for, how solo ratings work, and where the details come from.",
 };
+
+const textLink =
+  "underline decoration-line underline-offset-4 transition-colors duration-[350ms] hover:decoration-rose";
 
 export default function AboutPage() {
   return (
-    <main className="mx-auto w-full max-w-2xl flex-1 px-4 pt-5 pb-16">
+    <main className="mx-auto w-full max-w-2xl flex-1 px-4 pt-4 pb-20">
       <nav className="flex items-center justify-between">
         <Wordmark />
-        <Link
-          href="/"
-          className="font-mono text-xs tracking-wider uppercase hover:text-tomato"
-        >
-          ← Map
+        <Link href="/" className={`text-sm ${quietLink}`}>
+          ← Back to map
         </Link>
       </nav>
 
-      <article className="rise mt-12 space-y-10">
-        <header>
-          <p className="font-mono text-[10px] tracking-[0.18em] text-ink-faint uppercase">
-            About
-          </p>
-          <h1 className="mt-2 font-display text-5xl leading-[1.02]">
-            Eating alone should be the{" "}
-            <span className="text-tomato italic">easy</span> part.
-          </h1>
-          <p className="mt-5 text-lg text-ink-soft">
-            Table for One finds places around Sydney where a single diner fits
-            right in: a seat at the counter, a stool at the bar, a quick bowl, a
-            no-fuss walk-in.
-          </p>
-        </header>
+      <article className="mt-16">
+        <h1 className="text-[clamp(2.75rem,9vw,5rem)] leading-[0.95] font-medium tracking-[-0.045em]">
+          Eating alone should feel <span className="text-rose-ink">easy.</span>
+        </h1>
+        <p className="mt-8 max-w-prose text-[1.1rem] leading-relaxed">
+          Table for One is for people who like their own company at mealtimes.
+          It points you to places with counter seats, bar stools and quick
+          tables, where you can sit down, eat well and leave without a fuss.
+        </p>
 
-        <section className="rule-dashed pt-6">
-          <h2 className="font-mono text-xs tracking-[0.14em] uppercase">
-            How solo ratings work
-          </h2>
-          <p className="mt-3">
-            Each venue gets up to five stools. They come from diners&apos; tips
-            about counter or bar seating, communal tables, walk-ins and the
-            like. Recent reports count for more than old ones. Tips open soon,
-            so for now most places aren&apos;t rated yet.
+        <section className="mt-14 border-t border-line pt-4">
+          <h2 className="label text-muted">How ratings work</h2>
+          <p className="mt-4 max-w-prose">
+            Each place can earn up to five stools from tips by people who ate
+            there alone. Newer tips count for more. Tips open soon, so most
+            places aren&apos;t rated yet.
           </p>
         </section>
 
-        <section className="rule-dashed pt-6">
-          <h2 className="font-mono text-xs tracking-[0.14em] uppercase">
-            Where the data comes from
-          </h2>
-          <p className="mt-3">
-            Venue names, locations, hours and websites come from{" "}
+        <section className="mt-10 border-t border-line pt-4">
+          <h2 className="label text-muted">Where the details come from</h2>
+          <p className="mt-4 max-w-prose">
+            Names, locations, hours and websites come from{" "}
             <a
               href="https://www.openstreetmap.org/copyright"
               rel="noopener"
               target="_blank"
-              className="underline decoration-rule underline-offset-4 hover:decoration-tomato"
+              className={textLink}
             >
               OpenStreetMap
             </a>
-            , © OpenStreetMap contributors, available under the Open Database
-            License. If a detail is wrong, each venue page links to its
-            OpenStreetMap entry so you can fix it for everyone.
+            , © OpenStreetMap contributors, under the Open Database License. If
+            something&apos;s wrong, every place links to its OpenStreetMap entry
+            so you can fix it for everyone.
           </p>
-          <p className="mt-3">
-            Map tiles are from{" "}
+          <p className="mt-3 max-w-prose">
+            Maps are drawn with MapLibre, using tiles from{" "}
             <a
               href="https://openfreemap.org"
               rel="noopener"
               target="_blank"
-              className="underline decoration-rule underline-offset-4 hover:decoration-tomato"
+              className={textLink}
             >
               OpenFreeMap
             </a>
-            , drawn with MapLibre.
+            .
           </p>
         </section>
       </article>

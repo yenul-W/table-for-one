@@ -20,13 +20,13 @@ export function amenityLabel(amenity: string): string {
 }
 
 const TAG_LABELS: Record<SoloTag, string> = {
-  "counter-seating": "Counter seating",
-  "bar-seating": "Bar seating",
-  "communal-table": "Communal table",
-  "quick-bite": "Quick bite",
+  "counter-seating": "Counter seats",
+  "bar-seating": "Bar stools",
+  "communal-table": "Shared table",
+  "quick-bite": "Quick and easy",
   "no-minimum-spend": "No minimum spend",
-  "walk-in": "Walk-ins welcome",
-  "solo-mentioned": "Solo diners mention it",
+  "walk-in": "Just walk in",
+  "solo-mentioned": "Others go solo",
 };
 
 export function tagLabel(tag: SoloTag): string {

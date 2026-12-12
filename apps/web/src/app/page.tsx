@@ -1,19 +1,14 @@
 import Link from "next/link";
 import { Explorer } from "@/components/explorer/Explorer";
-import { Wordmark } from "@/components/Wordmark";
+import { quietLink, Wordmark } from "@/components/Wordmark";
 
 export default function Home() {
   return (
     <main className="flex h-dvh flex-col">
-      <header className="z-30 flex items-center justify-between gap-4 border-b border-rule bg-paper px-4 py-3 lg:px-6">
-        <Wordmark />
-        <p className="hidden font-mono text-[11px] text-ink-soft md:block">
-          Solo ratings come from diners&apos; tips · tips open soon
-        </p>
-        <Link
-          href="/about"
-          className="font-mono text-xs tracking-wider uppercase hover:text-tomato"
-        >
+      <header className="z-30 flex items-center justify-between gap-4 border-b border-line bg-page px-4 py-3 lg:px-6">
+        {/* On desktop the list panel shows the big wordmark; don't say it twice. */}
+        <Wordmark className="lg:invisible" />
+        <Link href="/about" className={`text-sm ${quietLink}`}>
           About
         </Link>
       </header>
