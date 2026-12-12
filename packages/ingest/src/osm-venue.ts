@@ -70,6 +70,10 @@ export function toVenueRow(
     cuisine: cuisine(tags.cuisine),
     opening_hours: clean(tags.opening_hours),
     website: website(tags.website ?? tags["contact:website"]),
+    brand: clean(tags.brand),
+    brand_wikidata: /^Q\d+$/.test(tags["brand:wikidata"] ?? "")
+      ? tags["brand:wikidata"]!
+      : null,
     osm_type: el.type,
     osm_id: el.id,
     last_seen_at: seenAt,

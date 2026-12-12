@@ -70,6 +70,25 @@ export default function AboutPage() {
             .
           </p>
         </section>
+
+        <section className="mt-10 border-t border-line pt-4">
+          <h2 className="label text-muted">Logos</h2>
+          <p className="mt-4 max-w-prose">
+            Some well-known chains show their logo so they&apos;re easy to spot.
+            The logo files come from{" "}
+            <a
+              href="https://commons.wikimedia.org/"
+              rel="noopener"
+              target="_blank"
+              className={textLink}
+            >
+              Wikimedia Commons
+            </a>
+            , where they&apos;re in the public domain. They&apos;re still
+            trademarks of their owners, and Table for One isn&apos;t affiliated
+            with any of them.
+          </p>
+        </section>
       </article>
     </main>
   );

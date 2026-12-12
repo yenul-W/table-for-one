@@ -39,10 +39,36 @@ describe("toVenueRow", () => {
       cuisine: ["french", "wine_bar"],
       opening_hours: "Tu-Sa 17:30-22:00",
       website: "https://barcopains.com.au",
+      brand: null,
+      brand_wikidata: null,
       osm_type: "node",
       osm_id: 123,
       last_seen_at: SEEN,
     });
+  });
+
+  it("keeps a chain's brand and Wikidata id", () => {
+    const row = toVenueRow(
+      node({
+        name: "McDonald's Town Hall",
+        amenity: "fast_food",
+        brand: "McDonald's",
+        "brand:wikidata": "Q38076",
+      }),
+      SEEN,
+    );
+    expect(row).toMatchObject({
+      brand: "McDonald's",
+      brand_wikidata: "Q38076",
+    });
+  });
+
+  it("ignores a malformed brand:wikidata", () => {
+    const row = toVenueRow(
+      node({ name: "A", amenity: "cafe", "brand:wikidata": "McDonald's" }),
+      SEEN,
+    );
+    expect(row?.brand_wikidata).toBeNull();
   });
 
   it("uses the centre of ways and relations", () => {
