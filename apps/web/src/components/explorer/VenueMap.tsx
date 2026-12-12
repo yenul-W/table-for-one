@@ -190,8 +190,7 @@ function easeIntoView(m: MlMap, v: VenueSummary, cardHeight: number) {
     ? height - 24
     : height * (1 - SHEET_SHARE) - 16;
   const y = m.project([v.lng, v.lat]).y;
-  const shift =
-    y < room ? y - room : y > bottomEdge ? y - bottomEdge : 0;
+  const shift = y < room ? y - room : y > bottomEdge ? y - bottomEdge : 0;
   if (shift) m.panBy([0, shift], { duration: 500 });
 }
 
