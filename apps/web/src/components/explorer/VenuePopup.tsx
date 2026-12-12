@@ -3,6 +3,7 @@ import {
   chainFor,
   formatDistance,
   tagLabel,
+  venueWebsite,
   type VenueSummary,
 } from "@table-for-one/core";
 import Link from "next/link";
@@ -17,9 +18,9 @@ interface Props {
 
 /** The card that opens above a dot on the map: a compact VenueCard. */
 export function VenuePopup({ venue, onClose }: Props) {
-  const link = useRef<HTMLAnchorElement>(null);
+  const viewLink = useRef<HTMLAnchorElement>(null);
   useEffect(() => {
-    link.current?.focus({ preventScroll: true });
+    viewLink.current?.focus({ preventScroll: true });
   }, [venue.id]);
 
   const meta = [
@@ -28,6 +29,9 @@ export function VenuePopup({ venue, onClose }: Props) {
     formatDistance(venue.distance_m),
   ].filter(Boolean);
   const chain = chainFor(venue.brand_wikidata);
+  const site = venueWebsite(venue);
+  const link =
+    "text-sm underline decoration-rose underline-offset-4 transition-colors duration-[350ms] hover:text-rose-ink";
 
   return (
     <div className="relative px-4 pt-3 pb-3.5 text-ink">
@@ -73,13 +77,22 @@ export function VenuePopup({ venue, onClose }: Props) {
           <span className="text-xs text-muted">Not rated yet</span>
         )}
       </div>
-      <Link
-        ref={link}
-        href={`/venue/${venue.id}`}
-        className="mt-3 inline-block text-sm underline decoration-rose underline-offset-4 transition-colors duration-[350ms] hover:text-rose-ink"
-      >
-        View place →
-      </Link>
+      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
+        <Link ref={viewLink} href={`/venue/${venue.id}`} className={link}>
+          View place →
+        </Link>
+        {site && (
+          <a
+            href={site.url}
+            target="_blank"
+            rel="noopener nofollow"
+            aria-label={`${site.chainName ?? venue.name} website (opens in a new tab)`}
+            className={link}
+          >
+            Website ↗
+          </a>
+        )}
+      </div>
     </div>
   );
 }

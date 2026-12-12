@@ -228,6 +228,7 @@ export type Database = {
           solo_score: number
           suburb: string
           tags: Database["public"]["Enums"]["solo_tag"][]
+          website: string
         }[]
       }
     }
