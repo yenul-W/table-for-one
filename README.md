@@ -31,14 +31,31 @@ spots where nobody blinks at a table for one. Web first; iPhone/Android apps com
 
 ## Status
 
-Repo created; no code yet. Node is not installed on this machine, so scaffolding is waiting
-on that.
+v1 is live at <https://table-for-one.vercel.app>:
+
+- ~9,700 Sydney venues from OpenStreetMap on a map and list, with suburb search, near me and
+  solo-friendly filters; venue pages with readable hours.
+- Tips: anyone can share one (Turnstile-protected); published tips become solo ratings
+  (stools and tags) via a database trigger. Moderate in Supabase → Table Editor → `tips`.
+- Logos and taglines for Sydney's 20 most common chains.
+- Venues refresh weekly (GitHub Actions, `.github/workflows/ingest.yml`); a failed run opens
+  an issue. Installable on phones (web manifest).
+- Reddit signals are on hold until Reddit API access is granted (#7, #8).
+
+## Working on it
+
+```
+npm install
+npm run dev            # http://localhost:3000 (reads the repo-root .env.local)
+npm test               # Vitest
+npm run ingest:osm     # re-import venues (~4 min)
+npm run db:push        # apply supabase/migrations to the linked project
+npm run db:types       # regenerate packages/core/src/database.types.ts
+```
 
 ## Next steps
 
-1. Install Node 24 LTS (the nodejs.org .pkg; no Homebrew here). Create free Supabase and Vercel
-   accounts, a Reddit "script" app and a Cloudflare Turnstile site key.
-2. Scaffold npm workspaces: `apps/web` (Next.js + TypeScript), `packages/core` (types,
-   classifier, scoring, queries), `packages/ingest` (OSM and Reddit scripts).
-3. Supabase schema (venues, signals, tips, scores), then OSM ingestion across Sydney.
-4. Browse UI (map + list + venue page), Reddit signals, tips, then weekly scheduled ingestion.
+1. Reddit signals once API access is approved (#7, #8).
+2. Google Places for photos and to fill gaps OSM misses (e.g. Ester, Chippendale).
+3. More chains, and bakeries (`shop=bakery`) as quick solo stops.
+4. An admin page for approving tips, and instant page refresh on publish.
