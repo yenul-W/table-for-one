@@ -6,6 +6,7 @@ export const SOLO_TAGS = [
   "quick-bite",
   "no-minimum-spend",
   "walk-in",
+  "quiet",
   "solo-mentioned",
 ] as const;
 

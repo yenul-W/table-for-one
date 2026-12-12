@@ -26,6 +26,7 @@ const TAG_LABELS: Record<SoloTag, string> = {
   "quick-bite": "Quick and easy",
   "no-minimum-spend": "No minimum spend",
   "walk-in": "Just walk in",
+  quiet: "Usually quiet",
   "solo-mentioned": "Others go solo",
 };
 

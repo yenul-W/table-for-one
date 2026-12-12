@@ -232,6 +232,7 @@ export type Database = {
         | "quick-bite"
         | "no-minimum-spend"
         | "walk-in"
+        | "quiet"
         | "solo-mentioned"
     }
     CompositeTypes: {
@@ -367,6 +368,7 @@ export const Constants = {
         "quick-bite",
         "no-minimum-spend",
         "walk-in",
+        "quiet",
         "solo-mentioned",
       ],
     },
