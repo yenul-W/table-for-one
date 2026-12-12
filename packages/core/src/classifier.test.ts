@@ -71,6 +71,23 @@ describe("KeywordClassifier: each tag", () => {
       ],
     ],
     [
+      "quiet",
+      [
+        "Usually quiet in the mornings and afternoon.",
+        "Nice and quiet on a weeknight.",
+        "Never too busy at lunch.",
+        "It's not busy after 2pm.",
+        "Very peaceful spot by the window.",
+        "A calm little cafe.",
+      ],
+      [
+        "The waiter quietly topped up my water.",
+        "A quiet achiever of a menu.",
+        "Calm down, the queue moves fast.",
+        "So busy we waited 40 minutes.",
+      ],
+    ],
+    [
       "solo-mentioned",
       [
         "I ate alone and nobody blinked.",
@@ -104,6 +121,8 @@ describe("KeywordClassifier: negation", () => {
     ["No walk-ins on weekends.", "walk-in"],
     ["I wouldn't eat alone here.", "solo-mentioned"],
     ["Not solo-friendly at all.", "solo-mentioned"],
+    ["Never quiet on a Friday.", "quiet"],
+    ["It's not a quiet place.", "quiet"],
     ["Never a quick lunch, service is slow.", "quick-bite"],
   ] as const)("%s → no %s", (text, tag) => {
     expect(tagsOf(text)).not.toContain(tag);

@@ -101,6 +101,24 @@ const RULES: Record<SoloTag, Rule[]> = {
     },
     { pattern: /\bwalked\s+(?:straight\s+|right\s+)?in\b/, weight: 0.5 },
   ],
+  quiet: [
+    {
+      pattern:
+        /\b(?:never|not)\s+(?:too\s+|that\s+|very\s+)?(?:busy|crowded|packed|loud|noisy)\b/,
+      weight: 0.6,
+      negatable: false,
+    },
+    {
+      // "quiet" but not "quietly" or "quiet achiever".
+      pattern:
+        /\b(?:usually\s+|pretty\s+|very\s+|really\s+|always\s+|nice\s+and\s+)?quiet\b(?!\s+achiever)/,
+      weight: 0.6,
+    },
+    {
+      pattern: /\b(?:peaceful|calm|relaxed|relaxing)\b(?!\s+down)/,
+      weight: 0.5,
+    },
+  ],
   "solo-mentioned": [
     {
       pattern: new RegExp(
