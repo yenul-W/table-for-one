@@ -1,26 +1,156 @@
 @import "tailwindcss";
 
+/* "A docket at the pass": warm paper, ink, one tomato accent. Dark = after service. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --paper: #f3eee2;
+  --paper-raised: #fbf8f1;
+  --paper-sunk: #e9e2d2;
+  --ink: #1d1a16;
+  --ink-soft: #5e564b;
+  --ink-faint: #73695a;
+  --rule: #d5cab5;
+  --tomato: #c93b26;
+  --tomato-soft: #f3d5cc;
+  --on-tomato: #fff8f2;
+  --shadow: 0 1px 0 rgb(29 26 22 / 0.06), 0 8px 24px -12px rgb(29 26 22 / 0.25);
+  --grain-opacity: 0.35;
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --paper: #14120f;
+    --paper-raised: #1d1a16;
+    --paper-sunk: #0e0d0b;
+    --ink: #efe7d7;
+    --ink-soft: #b3a998;
+    --ink-faint: #968c7c;
+    --rule: #3a342b;
+    --tomato: #ff6b4d;
+    --tomato-soft: #3d1d16;
+    --on-tomato: #1a0d09;
+    --shadow: 0 1px 0 rgb(0 0 0 / 0.4), 0 10px 30px -12px rgb(0 0 0 / 0.7);
+    --grain-opacity: 0.18;
+    color-scheme: dark;
   }
 }
 
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-paper-sunk: var(--paper-sunk);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-rule: var(--rule);
+  --color-tomato: var(--tomato);
+  --color-tomato-soft: var(--tomato-soft);
+  --color-on-tomato: var(--on-tomato);
+  --font-display: var(--font-gloock);
+  --font-sans: var(--font-instrument-sans);
+  --font-mono: var(--font-dm-mono);
+  --shadow-docket: var(--shadow);
+}
+
+html {
+  background: var(--paper);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-instrument-sans), ui-sans-serif, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Paper grain, kept faint so text stays crisp. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.11 0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-color-scheme: dark) {
+  body::before {
+    mix-blend-mode: screen;
+  }
+}
+
+/* A docket: perforated top edge, like a ticket torn off the printer. */
+.docket {
+  position: relative;
+  background: var(--paper-raised);
+  box-shadow: var(--shadow);
+}
+.docket::before {
+  content: "";
+  position: absolute;
+  inset: -5px 0 auto;
+  height: 10px;
+  background: radial-gradient(
+      circle at 5px 5px,
+      var(--paper) 3.5px,
+      transparent 4px
+    )
+    0 0 / 12px 10px repeat-x;
+}
+
+.rule-dashed {
+  border-top: 1px dashed var(--rule);
+}
+
+:focus-visible {
+  outline: 2px solid var(--tomato);
+  outline-offset: 2px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
+}
+
+/* MapLibre chrome, matched to the paper. !important beats MapLibre's own
+   higher-specificity rules (e.g. .maplibregl-compact sets a white background). */
+.maplibregl-ctrl.maplibregl-ctrl-attrib {
+  font-family: var(--font-dm-mono), ui-monospace, monospace;
+  font-size: 10px;
+  background: color-mix(
+    in srgb,
+    var(--paper-raised) 88%,
+    transparent
+  ) !important;
+  color: var(--ink-soft) !important;
+}
+.maplibregl-ctrl-attrib a {
+  color: var(--ink-soft) !important;
+}
+.maplibregl-ctrl-group {
+  background: var(--paper-raised) !important;
+  box-shadow: var(--shadow) !important;
+}
+@media (prefers-color-scheme: dark) {
+  .maplibregl-ctrl-group button .maplibregl-ctrl-icon,
+  .maplibregl-ctrl-attrib-button {
+    filter: invert(0.9);
+  }
 }

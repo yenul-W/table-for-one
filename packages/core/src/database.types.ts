@@ -107,6 +107,8 @@ export type Database = {
           google_place_id: string | null
           id: string
           last_seen_at: string
+          lat: number | null
+          lng: number | null
           location: unknown
           name: string
           opening_hours: string | null
@@ -124,6 +126,8 @@ export type Database = {
           google_place_id?: string | null
           id?: string
           last_seen_at?: string
+          lat?: never
+          lng?: never
           location: unknown
           name: string
           opening_hours?: string | null
@@ -140,6 +144,8 @@ export type Database = {
           google_place_id?: string | null
           id?: string
           last_seen_at?: string
+          lat?: never
+          lng?: never
           location?: unknown
           name?: string
           opening_hours?: string | null
@@ -172,6 +178,17 @@ export type Database = {
       }
     }
     Functions: {
+      search_suburbs: {
+        Args: { max_results?: number; q: string }
+        Returns: {
+          max_lat: number
+          max_lng: number
+          min_lat: number
+          min_lng: number
+          suburb: string
+          venue_count: number
+        }[]
+      }
       venues_in_bbox: {
         Args: {
           max_lat: number

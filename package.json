@@ -1,6 +1,7 @@
 {
   "name": "table-for-one",
   "private": true,
+  "type": "module",
   "workspaces": [
     "apps/*",
     "packages/*"
