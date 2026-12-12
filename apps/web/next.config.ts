@@ -3,8 +3,14 @@ import { loadEnvConfig } from "@next/env";
 import type { NextConfig } from "next";
 
 // Secrets live in the repo-root .env.local, shared with packages/ingest. Next only
-// reads apps/web/.env* on its own. On Vercel, real env vars take precedence.
-loadEnvConfig(path.resolve(import.meta.dirname, "../.."));
+// reads apps/web/.env* on its own, and has already cached that by now, so force a
+// reload from the root. Real env vars (e.g. on Vercel) still take precedence.
+loadEnvConfig(
+  path.resolve(import.meta.dirname, "../.."),
+  process.env.NODE_ENV !== "production",
+  undefined,
+  true,
+);
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
