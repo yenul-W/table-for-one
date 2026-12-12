@@ -54,6 +54,7 @@ export function Explorer() {
   const [status, setStatus] = useState<Status>("idle");
   const [retry, setRetry] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
+  const [openId, setOpenId] = useState<string | null>(null);
   const [target, setTarget] = useState<MapTarget | null>(null);
   const [locating, setLocating] = useState(false);
   const [note, setNote] = useState<string | null>(null);
@@ -91,13 +92,9 @@ export function Explorer() {
     };
   }, [view, tags, sort, me, retry]);
 
-  const select = useCallback((id: string) => {
-    setSelected(id);
-    setSheetOpen(true);
-    document
-      .getElementById(`venue-${id}`)
-      ?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }, []);
+  // The place whose card is open on the map; gone if it drops out of the results.
+  const openVenue = venues.find((v) => v.id === openId) ?? null;
+  const closeCard = useCallback(() => setOpenId(null), []);
 
   function toggleTag(tag: SoloTag) {
     setTags((ts) =>
@@ -146,10 +143,12 @@ export function Explorer() {
           initialCenter={START}
           initialZoom={15}
           venues={venues}
-          selectedId={selected}
+          selectedId={selected ?? openVenue?.id ?? null}
+          openVenue={openVenue}
           userLocation={me}
           target={target}
-          onSelect={select}
+          onSelect={setOpenId}
+          onClose={closeCard}
           onViewChange={setView}
         />
       </div>
