@@ -18,7 +18,9 @@ describe("labels", () => {
     expect(amenityLabel("fast_food")).toBe("Fast food");
     expect(amenityLabel("food_court")).toBe("Food court");
     expect(amenityLabel("brewery")).toBe("Brewery");
-    expect(tagLabel("counter-seating")).toBe("Counter seating");
+    expect(tagLabel("counter-seating")).toBe("Counter seats");
+    expect(tagLabel("walk-in")).toBe("Just walk in");
+    expect(tagLabel("solo-mentioned")).toBe("Others go solo");
     expect(tagLabel("no-minimum-spend")).toBe("No minimum spend");
   });
 });

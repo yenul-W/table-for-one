@@ -4,14 +4,13 @@ export function Wordmark({ className = "" }: { className?: string }) {
   return (
     <Link
       href="/"
-      className={`group inline-flex items-baseline gap-2 ${className}`}
+      className={`text-lg font-semibold tracking-[-0.02em] ${className}`}
     >
-      <span className="font-display text-2xl leading-none tracking-tight">
-        Table for <span className="text-tomato italic">One</span>
-      </span>
-      <span className="hidden font-mono text-[10px] tracking-[0.18em] text-ink-faint uppercase sm:inline">
-        Sydney
-      </span>
+      Table for <span className="text-rose-ink">One</span>
     </Link>
   );
 }
+
+/** A quiet text link: muted until hovered or focused (muted still meets AA, unlike 50% opacity). */
+export const quietLink =
+  "text-muted transition-colors duration-[350ms] hover:text-ink focus-visible:text-ink";

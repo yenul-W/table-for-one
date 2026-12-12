@@ -1,6 +1,9 @@
 import { stools } from "@table-for-one/core";
 
-/** Solo score as a row of five counter stools. */
+/**
+ * Solo score as a row of five counter stools: sage when earned. Renders nothing for
+ * an unrated place; callers say "Not rated yet" in words instead of empty icons.
+ */
 export function Stools({
   score,
   size = 14,
@@ -9,9 +12,8 @@ export function Stools({
   size?: number;
 }) {
   const filled = stools(score);
-  const label = filled
-    ? `Solo rating ${filled} of 5`
-    : "Not rated for solo dining yet";
+  if (!filled) return null;
+  const label = `Solo rating: ${filled} of 5`;
   return (
     <span
       role="img"
@@ -26,7 +28,7 @@ export function Stools({
           height={size}
           viewBox="0 0 16 16"
           aria-hidden
-          className={i < filled ? "text-tomato" : "text-rule"}
+          className={i < filled ? "text-sage" : "text-line"}
         >
           {/* seat, legs and footrest */}
           <rect
