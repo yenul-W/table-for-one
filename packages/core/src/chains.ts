@@ -1,4 +1,4 @@
-// Sydney's 20 most common chains (by OSM brand:wikidata), each with a friendly line
+// Sydney's 41 most common chains (by OSM brand:wikidata), each with a friendly line
 // and a logo (public-domain files from Wikimedia Commons, stored in
 // apps/web/public/chains/) or, where Commons has none, a drawn badge.
 
@@ -10,7 +10,12 @@ export type ChainIcon =
   | "coffee"
   | "pizza"
   | "donut"
-  | "juice";
+  | "juice"
+  | "bread"
+  | "cake"
+  | "bowl"
+  | "pie"
+  | "taco";
 
 export interface Chain {
   /** OSM brand:wikidata, e.g. Q38076. */
@@ -53,6 +58,28 @@ export const CHAINS: Chain[] = [
   { wikidata: "Q18636431", name: "Zambrero", tagline: "Burritos and bowls, quick and filling", tile: "#ffffff", logo: logo("zambrero.png", "Zambrero logo.png") },
   { wikidata: "Q64827032", name: "Sharetea", tagline: "Bubble tea with plenty to choose from", tile: "#e7efe0", icon: "bubble-tea" },
   { wikidata: "Q18165852", name: "Grill'd", tagline: "Burgers with a side of herbed chips", tile: "#ffffff", logo: logo("grilld.png", "Grill'd logo.png") },
+  // Next tier (added with bakeries).
+  { wikidata: "Q4849261", name: "Bakers Delight", tagline: "The neighbourhood bread shop", tile: "#f6e6cf", icon: "bread" },
+  { wikidata: "Q110785465", name: "Fishbowl", tagline: "Fresh salad bowls to go", tile: "#e3efe6", icon: "bowl" },
+  { wikidata: "Q4959217", name: "Breadtop", tagline: "Asian-style buns and sweet breads", tile: "#f7e9d2", icon: "bread" },
+  { wikidata: "Q117717103", name: "The Cheesecake Shop", tagline: "Cheesecakes and celebration cakes", tile: "#fbe6e9", icon: "cake" },
+  { wikidata: "Q96377069", name: "El Jannah", tagline: "Charcoal chicken and that garlic sauce", tile: "#fde7d4", icon: "chicken" },
+  { wikidata: "Q19589766", name: "Mad Mex", tagline: "Burritos and nachos, fresh and quick", tile: "#ffffff", logo: logo("mad-mex.png", "Mad Mex Fresh Mexican.png") },
+  { wikidata: "Q3472954", name: "Nando's", tagline: "Peri-peri chicken, your heat level", tile: "#ffffff", logo: logo("nandos.svg", "Nando's wordmark.svg") },
+  { wikidata: "Q1192805", name: "Krispy Kreme", tagline: "Glazed doughnuts, warm off the line", tile: "#e6efe6", icon: "donut" },
+  { wikidata: "Q109406096", name: "Betty's Burgers", tagline: "Beachy burgers and thick shakes", tile: "#fde2cf", icon: "burger" },
+  { wikidata: "Q110910956", name: "Cali Press", tagline: "Cold-pressed juice and açaí bowls", tile: "#e7efe0", icon: "juice" },
+  { wikidata: "Q65084369", name: "CoCo", tagline: "Bubble tea and fresh fruit teas", tile: "#fde9d6", icon: "bubble-tea" },
+  { wikidata: "Q114828290", name: "machi machi", tagline: "Milk tea in a cute bottle", tile: "#fbe3ec", icon: "bubble-tea" },
+  { wikidata: "Q110473093", name: "Soul Origin", tagline: "Salads, wraps and coffee on the go", tile: "#e3ece3", icon: "coffee" },
+  { wikidata: "Q7726599", name: "The Coffee Club", tagline: "All-day breakfast and a good coffee", tile: "#eadfd6", icon: "coffee" },
+  { wikidata: "Q113114631", name: "Roll'd", tagline: "Vietnamese rolls, pho and banh mi", tile: "#e9f0df", icon: "bowl" },
+  { wikidata: "Q11172707", name: "Meet Fresh", tagline: "Taiwanese taro balls and grass jelly", tile: "#ece3f4", icon: "bowl" },
+  { wikidata: "Q18166370", name: "Pie Face", tagline: "Aussie pies with a face on top", tile: "#f6e6cf", icon: "pie" },
+  { wikidata: "Q752941", name: "Taco Bell", tagline: "Tacos and burritos, Tex-Mex style", tile: "#ece3f4", icon: "taco" },
+  { wikidata: "Q24965819", name: "Jamaica Blue", tagline: "A sit-down coffee at the shops", tile: "#e1e9f2", icon: "coffee" },
+  { wikidata: "Q117006060", name: "Toby's Estate", tagline: "Specialty coffee, roasted in Sydney", tile: "#eadfd6", icon: "coffee" },
+  { wikidata: "Q95721282", name: "PappaRich", tagline: "Malaysian roti, laksa and teh tarik", tile: "#ffffff", logo: logo("papparich.png", "PappaRich logo.png") },
 ]; // prettier-ignore
 
 const BY_ID = new Map(CHAINS.map((c) => [c.wikidata, c]));

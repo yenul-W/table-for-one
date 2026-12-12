@@ -63,6 +63,26 @@ describe("toVenueRow", () => {
     });
   });
 
+  it("treats a bakery shop as a venue of type bakery", () => {
+    const row = toVenueRow(
+      node({ name: "Bourke Street Bakery", shop: "bakery" }),
+      SEEN,
+    );
+    expect(row?.amenity).toBe("bakery");
+  });
+
+  it("prefers amenity when a place has both", () => {
+    const row = toVenueRow(
+      node({ name: "A", amenity: "cafe", shop: "bakery" }),
+      SEEN,
+    );
+    expect(row?.amenity).toBe("cafe");
+  });
+
+  it("ignores other shops", () => {
+    expect(toVenueRow(node({ name: "A", shop: "butcher" }), SEEN)).toBeNull();
+  });
+
   it("ignores a malformed brand:wikidata", () => {
     const row = toVenueRow(
       node({ name: "A", amenity: "cafe", "brand:wikidata": "McDonald's" }),

@@ -13,6 +13,7 @@ const AMENITY_LABELS: Record<string, string> = {
   food_court: "Food court",
   bar: "Bar",
   pub: "Pub",
+  bakery: "Bakery",
 };
 
 export function amenityLabel(amenity: string): string {

@@ -14,6 +14,9 @@ const LOGOS = {
   "mccafe.svg": "McCafé logo 2026.svg",
   "zambrero.png": "Zambrero logo.png",
   "grilld.png": "Grill'd logo.png",
+  "mad-mex.png": "Mad Mex Fresh Mexican.png",
+  "nandos.svg": "Nando's wordmark.svg",
+  "papparich.png": "PappaRich logo.png",
 };
 const UA = "table-for-one/0.1 (https://github.com/yenul-W/table-for-one)";
 const out = new URL("../public/chains/", import.meta.url);

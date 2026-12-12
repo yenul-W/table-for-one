@@ -49,7 +49,9 @@ export function toVenueRow(
 ): VenueRow | null {
   const tags = el.tags ?? {};
   const name = clean(tags.name);
-  const amenity = clean(tags.amenity);
+  // Bakeries are shops in OSM, not amenities, but they're good quick solo stops.
+  const amenity =
+    clean(tags.amenity) ?? (clean(tags.shop) === "bakery" ? "bakery" : null);
   const point = el.type === "node" ? el : el.center;
   if (
     el.type === "area" ||
