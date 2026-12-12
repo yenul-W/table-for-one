@@ -181,7 +181,7 @@ export function Explorer() {
               stools, and nobody asking “just one?”
             </p>
             <p className="mt-1.5 hidden text-sm text-muted lg:block">
-              Ratings come from people who ate there alone. Tips open soon.
+              Ratings come from tips by people who ate there alone.
             </p>
           </div>
 

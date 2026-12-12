@@ -63,30 +63,39 @@ export type Database = {
         Row: {
           body: string
           created_at: string
+          detected_tags: Database["public"]["Enums"]["solo_tag"][]
           id: string
+          matched_phrases: string[]
           reviewed_at: string | null
           status: string
           tags: Database["public"]["Enums"]["solo_tag"][]
           venue_id: string
+          weight: number
         }
         ComputedFields: never
         Insert: {
           body: string
           created_at?: string
+          detected_tags?: Database["public"]["Enums"]["solo_tag"][]
           id?: string
+          matched_phrases?: string[]
           reviewed_at?: string | null
           status?: string
           tags?: Database["public"]["Enums"]["solo_tag"][]
           venue_id: string
+          weight?: number
         }
         Update: {
           body?: string
           created_at?: string
+          detected_tags?: Database["public"]["Enums"]["solo_tag"][]
           id?: string
+          matched_phrases?: string[]
           reviewed_at?: string | null
           status?: string
           tags?: Database["public"]["Enums"]["solo_tag"][]
           venue_id?: string
+          weight?: number
         }
         Relationships: [
           {
