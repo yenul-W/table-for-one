@@ -1,5 +1,10 @@
-// The app icon artwork, shared by app/icon.tsx and app/apple-icon.tsx (rendered by next/og).
+import { LogoMark } from "./LogoMark";
+
+// The app icon artwork, shared by app/icon.tsx and app/apple-icon.tsx (rendered by
+// next/og, so colours are hex rather than CSS variables). The mark fills the centre
+// 64%, well inside the safe zone Android masks to a circle or squircle.
 export function IconMark({ px, radius }: { px: number; radius: number }) {
+  const small = px <= 32;
   return (
     <div
       style={{
@@ -10,13 +15,14 @@ export function IconMark({ px, radius }: { px: number; radius: number }) {
         justifyContent: "center",
         background: "#fbe3e1",
         borderRadius: px * radius,
-        color: "#a4545a",
-        fontSize: px * 0.56,
-        fontWeight: 600,
-        letterSpacing: "-0.04em",
       }}
     >
-      1
+      <LogoMark
+        size={Math.round(px * (small ? 0.84 : 0.64))}
+        color="#a4545a"
+        detail={!small}
+        strokeWidth={small ? 2.3 : 1.6}
+      />
     </div>
   );
 }

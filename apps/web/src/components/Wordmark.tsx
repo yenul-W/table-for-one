@@ -1,12 +1,16 @@
 import Link from "next/link";
+import { LogoMark } from "./LogoMark";
 
 export function Wordmark({ className = "" }: { className?: string }) {
   return (
     <Link
       href="/"
-      className={`text-lg font-semibold tracking-[-0.02em] ${className}`}
+      className={`inline-flex items-center gap-2 text-lg font-semibold tracking-[-0.02em] ${className}`}
     >
-      Table for <span className="text-rose-ink">One</span>
+      <LogoMark size={26} />
+      <span>
+        Table for <span className="text-rose-ink">One</span>
+      </span>
     </Link>
   );
 }

@@ -1,6 +1,7 @@
 import {
   amenityLabel,
   chainFor,
+  venueWebsite,
   formatOpeningHours,
   tagLabel,
   type SoloTag,
@@ -64,6 +65,7 @@ async function Venue({
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${venue.lat},${venue.lng}`;
   const hours = formatOpeningHours(venue.opening_hours ?? "");
   const chain = chainFor(venue.brand_wikidata);
+  const site = venueWebsite(venue);
 
   return (
     <article className="mt-8">
@@ -148,17 +150,23 @@ async function Venue({
           </dd>
           <dt className="text-muted">Website</dt>
           <dd className="truncate">
-            {venue.website ? (
-              <a
-                href={venue.website}
-                rel="noopener nofollow"
-                target="_blank"
-                className={textLink}
-              >
-                {venue.website
-                  .replace(/^https?:\/\/(www\.)?/, "")
-                  .replace(/\/$/, "")}
-              </a>
+            {site ? (
+              <>
+                <a
+                  href={site.url}
+                  rel="noopener nofollow"
+                  target="_blank"
+                  className={textLink}
+                >
+                  {site.label}
+                </a>
+                {site.chainName && (
+                  <span className="text-muted">
+                    {" "}
+                    · Main {site.chainName} site
+                  </span>
+                )}
+              </>
             ) : (
               "Not listed"
             )}

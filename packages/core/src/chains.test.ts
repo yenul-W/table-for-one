@@ -23,6 +23,11 @@ describe("CHAINS", () => {
     }
   });
 
+  it("links every chain to its main https site", () => {
+    for (const c of CHAINS)
+      expect(c.website).toMatch(/^https:\/\/[^/]+\.[a-z]+\//);
+  });
+
   it("has every logo file in apps/web/public, with its public-domain source", () => {
     for (const { logo } of CHAINS) {
       if (!logo) continue;

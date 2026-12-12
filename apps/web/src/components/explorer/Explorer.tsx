@@ -12,6 +12,7 @@ import {
 } from "@table-for-one/core";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useState } from "react";
+import { LogoMark } from "../LogoMark";
 import { SuburbSearch } from "./SuburbSearch";
 import { VenueCard } from "./VenueCard";
 import type { MapTarget, MapView } from "./VenueMap";
@@ -171,7 +172,10 @@ export function Explorer() {
 
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
           <div className="px-4 pb-4 lg:px-7 lg:pt-8">
-            <h1 className="hidden text-[clamp(3rem,5.2vw,4.5rem)] leading-[0.92] font-medium tracking-[-0.045em] lg:block">
+            <div className="hidden lg:block">
+              <LogoMark size={64} strokeWidth={1.3} />
+            </div>
+            <h1 className="mt-5 hidden text-[clamp(3rem,5.2vw,4.5rem)] leading-[0.92] font-medium tracking-[-0.045em] lg:block">
               Table <br />
               for <span className="text-rose-ink">One</span>
             </h1>
